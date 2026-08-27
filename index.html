@@ -395,6 +395,22 @@ html{scroll-padding-top:72px}
   display:flex;align-items:center;gap:8px;text-transform:uppercase;opacity:0;
 }
 
+/* ─── Scroll captions — one line per chapter, explaining what's happening
+   on the phone screen right now. Stacked and cross-faded so only one is
+   ever legible at a time; the wrapper's width is fixed so the line
+   doesn't reflow the layout as text swaps. ─── */
+#ps-story{
+  position:absolute;bottom:64px;left:50%;transform:translateX(-50%);z-index:2;
+  width:min(86vw,420px);height:38px;pointer-events:none;
+}
+.ps-line{
+  position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px;
+  text-align:center;opacity:0;will-change:opacity,transform;
+}
+.ps-line .ps-line-dot{width:5px;height:5px;border-radius:50%;background:var(--azure);flex-shrink:0}
+.ps-line span{font-family:var(--font-body);font-size:14.5px;font-weight:590;letter-spacing:-.012em;color:var(--ink-soft)}
+@media(max-width:480px){#ps-story{bottom:46px}.ps-line span{font-size:13px}}
+
 
 /* ─── Chapter dot rail — quiet progress ladder along the right edge ─── */
 #ps-dots{
@@ -759,6 +775,18 @@ html{scroll-padding-top:72px}
       <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2v8M3 7l4 4 4-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
       Continuez à défiler
     </p>
+
+    <div id="ps-story" aria-live="polite">
+      <p class="ps-line" id="ps-line-0"><span class="ps-line-dot" aria-hidden="true"></span><span>Votre site apparaît, prêt sur mobile</span></p>
+      <p class="ps-line" id="ps-line-1"><span class="ps-line-dot" aria-hidden="true"></span><span>Chargement instantané, même en 4G</span></p>
+      <p class="ps-line" id="ps-line-2"><span class="ps-line-dot" aria-hidden="true"></span><span>Un design qui s'adapte à chaque écran</span></p>
+      <p class="ps-line" id="ps-line-3"><span class="ps-line-dot" aria-hidden="true"></span><span>Zoom sur l'expérience de vos clients</span></p>
+      <p class="ps-line" id="ps-line-4"><span class="ps-line-dot" aria-hidden="true"></span><span>La commande part directement sur WhatsApp</span></p>
+      <p class="ps-line" id="ps-line-5"><span class="ps-line-dot" aria-hidden="true"></span><span>Vous confirmez en un message, zéro logiciel</span></p>
+      <p class="ps-line" id="ps-line-6"><span class="ps-line-dot" aria-hidden="true"></span><span>Chaque détail pensé pour rassurer le client</span></p>
+      <p class="ps-line" id="ps-line-7"><span class="ps-line-dot" aria-hidden="true"></span><span>Réservations et avis Google, au même endroit</span></p>
+      <p class="ps-line" id="ps-line-8"><span class="ps-line-dot" aria-hidden="true"></span><span>Prêt à transformer vos visiteurs en clients</span></p>
+    </div>
   </div>
 </section>
 
@@ -1300,6 +1328,17 @@ footer{background:#F5F5F7;padding:90px 0 40px;border-top:1px solid rgba(0,0,0,.1
 #ck-modal-bg.show #ck-modal{transform:none}
 #ck-modal h2{font-family:var(--font-display);font-size:21px;font-weight:700;margin-bottom:6px}
 #ck-modal p{font-size:14px;color:rgba(255,255,255,.5);margin-bottom:24px;line-height:1.5}
+
+/* ═══ MENTIONS LÉGALES — modal réutilisant le même gabarit que le cookie modal ═══ */
+#legal-modal-bg{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.7);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s;display:flex;align-items:flex-start;justify-content:center;padding:20px;overflow-y:auto}
+#legal-modal-bg.show{opacity:1;pointer-events:all}
+#legal-modal{background:#fff;border:1px solid var(--line);border-radius:26px;padding:40px;width:100%;max-width:620px;margin:40px auto;color:var(--ink);transform:translateY(30px) scale(.97);transition:transform .4s var(--ease-out-expo)}
+#legal-modal-bg.show #legal-modal{transform:none}
+#legal-modal h2{font-family:var(--font-display);font-size:24px;font-weight:700;margin-bottom:20px}
+#legal-modal h3{font-family:var(--font-display);font-size:15px;font-weight:700;margin:22px 0 8px;color:var(--ink)}
+#legal-modal p{font-size:13.5px;color:var(--ink-soft);line-height:1.65;margin-bottom:4px}
+#legal-modal .legal-todo{background:rgba(255,59,48,.08);border:1px solid rgba(255,59,48,.25);border-radius:10px;padding:10px 13px;font-family:var(--font-mono);font-size:12px;color:#B4270F;margin:4px 0 14px}
+#legal-modal-close{margin-top:24px;width:100%;padding:13px;border-radius:980px;background:var(--ink);color:#fff;font-size:14.5px;font-weight:500}
 .ck-toggle-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.08)}
 .ck-toggle-row:last-of-type{border-bottom:none}
 .ck-toggle-label strong{display:block;font-size:14px;font-weight:600;margin-bottom:2px}
@@ -1353,7 +1392,7 @@ footer{background:#F5F5F7;padding:90px 0 40px;border-top:1px solid rgba(0,0,0,.1
     </div>
     <div class="footer-bottom">
       <p>&copy; <span id="yr"></span> ConvertWEB. Tous droits réservés.</p>
-      <p>Fait avec soin pour les restaurateurs français</p>
+      <p><a href="#" onclick="openLegalModal(event)" style="color:rgba(0,0,0,.55)">Mentions légales</a></p>
     </div>
   </div>
 </footer>
@@ -1383,6 +1422,44 @@ footer{background:#F5F5F7;padding:90px 0 40px;border-top:1px solid rgba(0,0,0,.1
       <button class="ck-modal-btn ck-modal-btn-save" onclick="saveCkPrefs()">Enregistrer</button>
       <button class="ck-modal-btn ck-modal-btn-cancel" onclick="closeCkModal()">Annuler</button>
     </div>
+  </div>
+</div>
+
+<!-- ═══════════════ MENTIONS LÉGALES ═══════════════
+     Obligatoire en France pour tout site pro (art. 6-III LCEN).
+     ⚠️ À COMPLÉTER avant mise en ligne : chaque bloc marqué "legal-todo"
+     contient un champ que Greg (ou son client final) doit remplir avec
+     ses vraies informations. Rien ici n'est inventé — ce sont des cases
+     à remplir, pas des données fictives publiées telles quelles. -->
+<div id="legal-modal-bg" onclick="closeLegalModal(event)" role="dialog" aria-label="Mentions légales" aria-modal="true">
+  <div id="legal-modal">
+    <h2>Mentions légales</h2>
+
+    <h3>Éditeur du site</h3>
+    <p class="legal-todo">⚠️ À compléter : nom et prénom (ou raison sociale) de l'éditeur, forme juridique (auto-entrepreneur, SASU, etc.), numéro SIRET, adresse du siège.</p>
+    <p>Le présent site est édité par [Nom / Raison sociale], [statut juridique], SIRET n° [à compléter], dont le siège est situé [adresse].</p>
+
+    <h3>Directeur de la publication</h3>
+    <p class="legal-todo">⚠️ À compléter : nom du responsable de la publication (généralement le gérant ou l'éditeur lui-même).</p>
+    <p>[Nom du directeur de la publication]</p>
+
+    <h3>Hébergeur</h3>
+    <p class="legal-todo">⚠️ À compléter : nom, adresse et contact de l'hébergeur (ex. o2switch, OVH, Vercel, Netlify…).</p>
+    <p>[Nom de l'hébergeur], [adresse de l'hébergeur], [contact de l'hébergeur].</p>
+
+    <h3>Contact</h3>
+    <p>Email : <a href="mailto:contact.convertweb@gmail.com" style="color:var(--azure-2)">contact.convertweb@gmail.com</a> · Téléphone : 07 63 67 61 91</p>
+
+    <h3>Propriété intellectuelle</h3>
+    <p>L'ensemble des éléments présents sur ce site (textes, images, mises en page, code) est protégé au titre du droit d'auteur et ne peut être reproduit sans autorisation préalable.</p>
+
+    <h3>Données personnelles</h3>
+    <p>Les données transmises via le formulaire de contact sont utilisées uniquement pour répondre à votre demande de devis et ne sont ni revendues ni partagées avec des tiers, conformément au RGPD. Vous disposez d'un droit d'accès, de rectification et de suppression de vos données en écrivant à l'adresse ci-dessus.</p>
+
+    <h3>Cookies</h3>
+    <p>Ce site utilise des cookies essentiels au fonctionnement du site ainsi que, sous réserve de votre consentement, des cookies de mesure d'audience. Vous pouvez modifier vos préférences à tout moment via le bandeau cookies.</p>
+
+    <button id="legal-modal-close" onclick="closeLegalModal()">Fermer</button>
   </div>
 </div>
 
@@ -1471,6 +1548,9 @@ function acceptCk(){localStorage.setItem('ck_consent','accepted');localStorage.s
 function refuseCk(){localStorage.setItem('ck_consent','refused');localStorage.setItem('ck_analytics','false');ckBanner.classList.remove('show')}
 function openCkModal(){const bg=document.getElementById('ck-modal-bg');bg.classList.add('show');document.getElementById('ck-analytics').checked=localStorage.getItem('ck_analytics')==='true'}
 function closeCkModal(e){if(!e||e.target===document.getElementById('ck-modal-bg'))document.getElementById('ck-modal-bg').classList.remove('show')}
+
+function openLegalModal(e){if(e)e.preventDefault();document.getElementById('legal-modal-bg').classList.add('show')}
+function closeLegalModal(e){if(!e||e.target===document.getElementById('legal-modal-bg'))document.getElementById('legal-modal-bg').classList.remove('show')}
 function saveCkPrefs(){const a=document.getElementById('ck-analytics').checked;localStorage.setItem('ck_consent','custom');localStorage.setItem('ck_analytics',a?'true':'false');if(a)loadAnalytics();document.getElementById('ck-modal-bg').classList.remove('show');ckBanner.classList.remove('show')}
 function loadAnalytics(){/* const s=document.createElement('script');s.src='https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX';s.async=true;document.head.appendChild(s); */}
 if(!getCk()) showCkBanner();
@@ -1607,6 +1687,7 @@ function scrollProgress(el){
     revealStatic('#phone-halo');
     revealStatic('#wa-daychip');
     document.getElementById('ps-head')?.style.setProperty('opacity','1');
+    document.getElementById('ps-line-4')?.style.setProperty('opacity','1'); // the WhatsApp-order line: the single most useful frame if motion is off
     return;
   }
 
@@ -1622,6 +1703,7 @@ function scrollProgress(el){
   const head=document.getElementById('ps-head');
   const caption=document.getElementById('ps-caption');
   const dots=gsap.utils.toArray('.ps-dot');
+  const storyLines=gsap.utils.toArray('.ps-line');
   const chips=gsap.utils.toArray('#phone-stage .orbit-chip');
   const panels=gsap.utils.toArray('#phone-stage .float-panel');
   const bubbles=['wa-b1','wa-b2','wa-b3'].map(id=>document.getElementById(id));
@@ -1640,6 +1722,7 @@ function scrollProgress(el){
   gsap.set(typing,{opacity:0,y:6});
   gsap.set(dayChip,{opacity:0});
   gsap.set(caption,{opacity:.7});
+  gsap.set(storyLines,{opacity:0,y:8});
 
   /* ── Independent idle drift — runs on its own clock, layered under the scrub timeline.
      This is what keeps the phone feeling alive between chapter keyframes: it never
@@ -1661,11 +1744,20 @@ function scrollProgress(el){
   let activeChapter=-1;
   function setChapter(i){
     if(i===activeChapter) return;
+    const prev=activeChapter;
     activeChapter=i;
     dots.forEach((d,di)=>{
       d.classList.toggle('is-active',di===i);
       d.classList.toggle('is-done',di<i);
     });
+    // Cross-fade the caption line: fade the old one down, the new one up.
+    // A quick, cheap tween — only fires on chapter change, never per-frame.
+    if(prev>=0 && storyLines[prev]){
+      gsap.to(storyLines[prev],{opacity:0,y:-6,duration:.35,ease:'power1.in'});
+    }
+    if(i>=0 && storyLines[i]){
+      gsap.fromTo(storyLines[i],{opacity:0,y:8},{opacity:1,y:0,duration:.45,ease:'power2.out'});
+    }
   }
 
   const tl=gsap.timeline({
