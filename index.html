@@ -41,8 +41,7 @@
 @font-face{font-family:"Bricolage";src:url("assets/fonts/bricolage-display.woff2") format("woff2");font-weight:500 800;font-style:normal;font-display:swap}
 :root{
   --bg:#F7F6F2;--surface:#fff;--ink:#0E1116;--ink-2:#3A404C;--ink-3:#5B616E;--line:#E6E2D9;--line-2:#D6D0C4;
-  --brand:#1F5EFF;--brand-ink:#1849D8;--brand-soft:#E9EFFF;--violet:#8641FC;--violet-ink:#6531E0;--violet-soft:#F1EBFF;
-  --grad:linear-gradient(135deg,#0566FD 0%,#3B5BFE 52%,#8641FC 100%);
+  --brand:#1F5EFF;--brand-ink:#1849D8;--brand-soft:#E9EFFF;
   --wa:#25D366;--wa-ink:#06311A;--wa-deep:#008069;--ok:#15803D;
   --dark:#0B0E17;--dark-line:rgba(255,255,255,.1);
   --r:20px;--r-lg:28px;
@@ -110,70 +109,22 @@ p{margin:0;text-wrap:pretty}
 @media (max-width:379px){.cta-long{display:none}.cta-court{display:inline}}
 @media (min-width:960px){.nav-links{display:flex}.nav-cta{margin-left:10px}.menu-btn,.mobile-menu{display:none!important}}
 
-/* Héros */
-.hero{position:relative;padding:28px 0 56px;overflow:hidden;isolation:isolate}
-.hero::before{content:"";position:absolute;inset:-30% -20% 0 -20%;z-index:-1;background:radial-gradient(42% 40% at 78% 34%,rgba(31,94,255,.16),transparent 70%),radial-gradient(30% 30% at 8% 6%,rgba(134,65,252,.10),transparent 70%),radial-gradient(30% 30% at 95% 90%,rgba(37,211,102,.10),transparent 70%)}
-.hero-grid{display:grid;gap:40px;align-items:center}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:6px 13px 6px 10px;border-radius:999px;background:#fff;border:1px solid var(--line);font-size:.86rem;font-weight:620;color:var(--ink-2);box-shadow:var(--sh-1)}
-.pill .dot{width:8px;height:8px;border-radius:50%;background:var(--wa);box-shadow:0 0 0 4px rgba(37,211,102,.2)}
-.hero h1{font-size:clamp(2.35rem,8.6vw,4.7rem);margin-top:18px;font-weight:800;letter-spacing:-.04em;line-height:.98}
-.hl{color:var(--brand);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.6C44 3.2 96 2.6 197 5.8' fill='none' stroke='%231F5EFF' stroke-opacity='.42' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 100%/100% .2em;padding-bottom:.06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{font-size:clamp(1.07rem,2.6vw,1.24rem);line-height:1.55;color:var(--ink-2);margin-top:20px;max-width:33em}
-.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+/* Héros : une seule idée, dite simplement */
+.hero{padding:40px 0 56px}
+.surtitre{font-size:.95rem;font-weight:600;color:var(--ink-3)}
+.lieu{display:block}
+@media (min-width:560px){.lieu{display:inline}.lieu::before{content:"· "}}
+.nw{white-space:nowrap}
+.hero h1{font-size:clamp(2.45rem,7vw,5.5rem);margin-top:14px;font-weight:800;letter-spacing:-.04em;line-height:.98}
+.lead{font-size:clamp(1.07rem,2.6vw,1.27rem);line-height:1.55;color:var(--ink-2);margin-top:22px;max-width:34em}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-ctas .ic-wa{color:#1DA851}
 @media (max-width:479px){.hero-ctas .btn{flex:1 1 100%}}
-.reassure{display:flex;flex-wrap:wrap;gap:8px 20px;margin:22px 0 0;padding:0;list-style:none;color:var(--ink-2);font-size:.95rem;font-weight:560}
-.reassure li{display:inline-flex;align-items:center;gap:7px}
-.reassure .ic{color:var(--ok);width:1.1em;height:1.1em;stroke-width:2.6}
-.hero-visual{position:relative;display:flex;justify-content:center;padding:4px 0 8px}
-.device{position:relative;width:min(300px,72vw)}
-.phone{position:relative;aspect-ratio:300/616;border-radius:46px;padding:9px;background:linear-gradient(150deg,#30333B,#0C0E12 38%);box-shadow:var(--sh-3),inset 0 0 0 1.5px rgba(255,255,255,.09)}
-.phone::after{content:"";position:absolute;top:19px;left:50%;width:80px;height:23px;margin-left:-40px;border-radius:14px;background:#040405;z-index:3}
-.screen{height:100%;border-radius:38px;overflow:hidden;background:#FFF7EF;container-type:inline-size}
-.ps{display:flex;flex-direction:column;height:100%;font-size:12px;font-size:clamp(9px,4.3cqi,12.5px);line-height:1.35;color:#1B1512}
-.ps-top{background:#17120F;color:#fff;padding:1.3em 1.4em 1.25em}
-.ps-status{display:flex;justify-content:space-between;align-items:center;font-weight:650;font-size:1.02em;padding:0 .7em;margin-bottom:1.3em}
-.ps-status svg{width:2.9em;height:auto}
-.ps-name{display:flex;align-items:center;gap:.8em}
-.ps-logo{width:3.1em;height:3.1em;flex:none;border-radius:1em;display:grid;place-items:center;background:linear-gradient(135deg,#FF8A3D,#FF3D2E);font-family:var(--display);font-weight:800;font-size:1.05em;color:#fff}
-.ps-name strong{display:block;font-family:var(--display);font-size:1.45em;font-weight:780;letter-spacing:-.02em;line-height:1.1}
-.ps-name span{display:flex;align-items:center;gap:.45em;font-size:.92em;color:#CFC7C0}
-.ps-name i{width:.6em;height:.6em;border-radius:50%;background:#2EDB72}
-.ps-promo{position:relative;margin:1em 1.1em 0;border-radius:1.2em;padding:.95em 1.1em 1em;background:linear-gradient(120deg,#FF8A3D,#FF3D2E);color:#fff;overflow:hidden}
-.ps-promo small{display:block;font-weight:800;text-transform:uppercase;letter-spacing:.07em;font-size:.76em;opacity:.92}
-.ps-promo b{display:block;font-family:var(--display);font-weight:780;font-size:1.26em;line-height:1.15;margin-top:.2em;max-width:8.6em}
-.ps-promo em{display:inline-block;margin-top:.5em;font-style:normal;font-weight:800;background:#fff;color:#D9381E;border-radius:999px;padding:.15em .7em;font-size:.95em}
-.ps-promo img{position:absolute;right:.2em;bottom:-.5em;width:6.6em;transform:rotate(-7deg);filter:drop-shadow(0 .6em .7em rgba(0,0,0,.28))}
-.ps-chips{display:flex;gap:.5em;padding:1em 1.1em .7em;overflow:hidden}
-.ps-chips span{flex:none;padding:.42em .95em;border-radius:999px;background:#fff;border:1px solid #EFE3D6;font-weight:650;font-size:.95em}
-.ps-chips .on{background:#17120F;color:#fff;border-color:#17120F}
-.ps-items{list-style:none;margin:0;padding:0 1.1em;display:grid;gap:.6em}
-.ps-items li{display:grid;grid-template-columns:4.3em minmax(0,1fr) auto;align-items:center;gap:.75em;background:#fff;border-radius:1.1em;padding:.5em .75em .5em .5em;box-shadow:0 1px 2px rgba(60,30,10,.07)}
-.ps-items img{width:4.3em;height:4.3em;object-fit:contain;background:#FFF1E4;border-radius:.8em;padding:.25em}
-.ps-items b{display:block;font-size:1.05em;line-height:1.2}
-.ps-items small{display:block;color:#7A6E66;font-size:.86em;line-height:1.3;margin-top:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ps-items i{display:block;font-style:normal;font-weight:800;color:#D9381E;margin-top:.2em}
-.ps-add{width:2.3em;height:2.3em;border-radius:50%;background:#17120F;color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.05em}
-.ps-add.ok{background:#2EDB72;color:#06311A}
-.ps-cart{margin:auto 1.1em 1.4em;display:flex;align-items:center;justify-content:space-between;gap:.6em;background:var(--wa);color:var(--wa-ink);border-radius:999px;padding:.8em .8em .8em 1.25em;font-weight:780;box-shadow:0 .8em 1.6em -.8em rgba(37,211,102,.95)}
-.ps-cart b{display:inline-flex;align-items:center;gap:.4em;background:#fff;border-radius:999px;padding:.45em .85em;font-size:.95em}
-.ps-cart svg{width:1.25em;height:1.25em}
-.notif{position:absolute;left:-15%;bottom:17%;width:min(262px,70vw);background:#fff;border-radius:18px;padding:12px 14px 13px;box-shadow:0 2px 6px rgba(14,17,22,.08),0 26px 50px -20px rgba(14,17,22,.4);display:grid;grid-template-columns:auto minmax(0,1fr);gap:11px;font-size:.84rem;line-height:1.42;z-index:4}
-.notif-ic{width:36px;height:36px;border-radius:11px;background:var(--wa);display:grid;place-items:center;color:#fff}
-.notif-ic svg{width:21px;height:21px}
-.notif-head{display:flex;justify-content:space-between;gap:8px;color:var(--ink-3);font-size:.76rem;font-weight:600}
-.notif strong{display:block;font-size:.93rem;margin:1px 0 3px}
-.notif p{color:var(--ink-2);font-variant-numeric:tabular-nums}
-.badge-float{position:absolute;right:-12%;top:15%;z-index:4;display:none;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:9px 15px 9px 10px;font-weight:720;font-size:.9rem;box-shadow:0 2px 6px rgba(14,17,22,.08),0 20px 40px -18px rgba(14,17,22,.35)}
-.badge-float span{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:#DCFCE7;color:var(--ok)}
-.badge-float .ic{width:15px;height:15px;stroke-width:3}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;margin:48px 0 0;padding:0;list-style:none;box-shadow:var(--sh-1)}
-.stats li{background:var(--surface);padding:18px 18px 20px}
-.stats b{display:block;font-family:var(--display);font-size:clamp(1.65rem,4.6vw,2.3rem);font-weight:800;letter-spacing:-.035em;line-height:1}
-.stats span{display:block;margin-top:7px;color:var(--ink-3);font-size:.92rem;line-height:1.35}
-@media (min-width:600px){.badge-float{display:inline-flex}}
-@media (max-width:420px){.notif{left:-8%;bottom:12%;width:min(244px,74vw);font-size:.8rem;padding:11px 12px}}
-@media (min-width:860px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.stats li{padding:22px 24px 24px}}
-@media (min-width:960px){.hero{padding:56px 0 88px}.hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px}.hero-visual{padding:0}.device{width:322px}.stats{margin-top:72px}}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;margin:48px 0 0;padding:24px 0 0;list-style:none;border-top:1px solid var(--line-2)}
+.stats b{display:block;font-family:var(--display);font-size:clamp(1.6rem,4.4vw,2.2rem);font-weight:800;letter-spacing:-.035em;line-height:1}
+.stats span{display:block;margin-top:8px;color:var(--ink-3);font-size:.92rem;line-height:1.35}
+@media (min-width:860px){.stats{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}.stats li{padding:0 24px}.stats li:first-child{padding-left:0}.stats li+li{border-left:1px solid var(--line)}}
+@media (min-width:960px){.hero{padding:88px 0 96px}.stats{margin-top:76px}}
 
 /* Sections */
 .section{padding:clamp(72px,10vw,124px) 0}
@@ -194,97 +145,12 @@ p{margin:0;text-wrap:pretty}
 .vs-card .puce{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;margin-top:-1px}
 .vs-card li .ic{width:14px;height:14px;stroke-width:3}
 .vs-non .puce{background:#ECE8E1;color:#7D828C}
-.vs-oui{background:linear-gradient(var(--surface),var(--surface)) padding-box,var(--grad) border-box;border:2px solid transparent;box-shadow:var(--sh-2)}
+.vs-oui{background:var(--surface);border:2px solid var(--brand);box-shadow:var(--sh-2)}
 .vs-oui li{color:var(--ink)}
 .vs-oui .puce{background:#DCFCE7;color:var(--ok)}
 .vs-oui strong{font-weight:700}
 .vs-note{margin:24px auto 0;max-width:40em;text-align:center;color:var(--ink-3)}
 @media (min-width:860px){.vs{grid-template-columns:1fr 1fr;gap:20px}.vs-card{padding:32px 30px 34px}}
-
-/* Démo */
-.demo{background:radial-gradient(55% 45% at 12% 0%,rgba(31,94,255,.30),transparent 70%),radial-gradient(45% 45% at 100% 100%,rgba(134,65,252,.24),transparent 70%),var(--dark);color:#E8EBF3}
-.demo .eyebrow{color:#9DB8FF}
-.demo .sec-head p{color:#BAC1D2}
-.steps-mini{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:28px 0 40px;padding:0;list-style:none}
-.steps-mini li{display:inline-flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid var(--dark-line);border-radius:999px;padding:7px 16px 7px 7px;font-weight:600;font-size:.95rem}
-.steps-mini b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--brand);color:#fff;font-size:.85rem}
-.steps-mini b .ic{display:none;width:15px;height:15px;stroke-width:3}
-.steps-mini.vivant li{color:#9AA3B5;transition:color .25s var(--ease-out),background-color .25s var(--ease-out),border-color .25s var(--ease-out)}
-.steps-mini.vivant b{background:rgba(255,255,255,.12);color:#D5DBE6;transition:background-color .25s var(--ease-out),color .25s var(--ease-out)}
-.steps-mini.vivant li.actif{color:#fff;background:rgba(31,94,255,.22);border-color:rgba(157,184,255,.55)}
-.steps-mini.vivant li.actif b{background:var(--brand);color:#fff}
-.steps-mini.vivant li.fait{color:#E8EBF3}
-.steps-mini.vivant li.fait b{background:var(--wa);color:#06311A}
-.steps-mini li.fait b span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}
-.steps-mini li.fait b .ic{display:block}
-.demo-grid{display:grid;gap:28px;align-items:start}
-.demo-label{display:flex;align-items:center;gap:8px;font-size:.88rem;font-weight:650;color:#BAC1D2;margin:0 0 10px 4px}
-.demo-label .ic{width:18px;height:18px}
-.shop{background:#FFF8F1;color:#1B1512;border-radius:24px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.shop-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#F1E7DC}
-.shop-bar i{width:10px;height:10px;border-radius:50%;background:#D9CBBE}
-.shop-url{flex:1;margin-left:6px;text-align:center;background:#fff;border-radius:999px;padding:4px 12px;font-size:.8rem;color:#6B5F57;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.shop-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 18px 8px}
-.shop-head h3{font-size:1.45rem}
-.shop-head p{color:#76695F;font-size:.9rem}
-.open{display:inline-flex;align-items:center;gap:6px;background:#E3F7EA;color:#11663A;font-weight:750;font-size:.8rem;border-radius:999px;padding:5px 11px;white-space:nowrap}
-.open i{width:7px;height:7px;border-radius:50%;background:#22C55E}
-.plats{list-style:none;margin:0;padding:6px 12px;display:grid;gap:8px}
-.plat{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:12px;align-items:center;background:#fff;border-radius:16px;padding:8px 10px 8px 8px;box-shadow:0 1px 2px rgba(60,30,10,.07);border:1.5px solid transparent;transition:border-color .2s ease}
-.plat.choisi{border-color:#F6C7A8}
-.plat img{width:60px;height:60px;object-fit:contain;background:#FFF1E4;border-radius:12px;padding:4px}
-.plat h4{font-family:var(--body);font-size:.98rem;font-weight:700;letter-spacing:0;line-height:1.25}
-.plat p{font-size:.82rem;color:#76695F;line-height:1.3;margin-top:1px}
-.plat .prix{font-weight:800;color:#C2331A;font-size:.92rem;margin-top:3px}
-.qty{display:flex;align-items:center;gap:4px}
-.qty button{position:relative;width:36px;height:36px;border-radius:50%;border:0;display:grid;place-items:center;background:#17120F;color:#fff;padding:0;transition:background-color .15s var(--ease-out),opacity .15s var(--ease-out),transform .3s var(--spring)}
-.qty button::before{content:"";position:absolute;inset:-6px;border-radius:50%}
-.qty button.moins{background:#F1E7DC;color:#17120F}
-.qty button:disabled{opacity:.35;cursor:default}
-.qty .ic{width:16px;height:16px;stroke-width:2.6}
-.qty .q{display:inline-block;min-width:1.5em;text-align:center;font-weight:800;font-variant-numeric:tabular-nums}
-.shop-opts{display:grid;gap:12px;padding:12px 16px 4px}
-.seg-wrap{margin:0;padding:0;border:0;min-width:0}
-.seg{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#F1E7DC;border-radius:999px;padding:4px}
-.seg label{position:relative;z-index:1;display:block;text-align:center;padding:11px 10px;border-radius:999px;font-weight:650;font-size:.92rem;cursor:pointer;color:#5C5049;transition:color .2s var(--ease-out)}
-.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.seg label:has(input:checked){background:#fff;color:#1B1512;box-shadow:0 1px 3px rgba(0,0,0,.14)}
-@supports selector(:has(*)){.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:999px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.14);transition:transform .3s var(--ease-out)}.seg:has(label:last-child input:checked)::before{transform:translateX(100%)}.seg label:has(input:checked){background:none;box-shadow:none}}
-.seg label:has(input:focus-visible){outline:3px solid var(--brand);outline-offset:1px}
-.opt-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.opt-row label{display:grid;gap:5px;font-size:.78rem;font-weight:750;color:#6A5E55;text-transform:uppercase;letter-spacing:.04em}
-.opt-row select,.opt-row input{height:46px;border-radius:12px;border:1px solid #E3D5C6;background:#fff;padding:0 12px;font-size:1rem;color:#1B1512;width:100%;text-transform:none;letter-spacing:0;font-weight:500}
-.shop-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px 18px;margin-top:10px;border-top:1px dashed #E3D5C6}
-.shop-total span{display:block;font-size:.78rem;color:#6A5E55;font-weight:750;text-transform:uppercase;letter-spacing:.04em}
-.shop-total b{display:inline-block;font-family:var(--display);font-size:1.55rem;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.shop-foot .btn{--h:50px;padding:0 1.15em}
-.wa{display:flex;flex-direction:column;background:#EFEAE2;color:#111B21;border-radius:24px;overflow:hidden;min-height:440px;box-shadow:0 30px 60px -30px rgba(0,0,0,.7)}
-.wa-head{display:flex;align-items:center;gap:10px;padding:11px 14px;background:var(--wa-deep);color:#fff}
-.wa-head > .ic{width:20px;height:20px}
-.wa-av{width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;background:#DFE5E7;color:#54656F;font-weight:750}
-.wa-head strong{display:block;font-size:1rem;line-height:1.2}
-.wa-head small{display:block;font-size:.8rem;color:#fff}
-.wa-body{flex:1;display:flex;flex-direction:column;gap:8px;padding:14px 12px 16px;background-color:#EFEAE2;background-image:radial-gradient(rgba(84,101,111,.09) 1px,transparent 1.2px);background-size:16px 16px}
-.wa-day{align-self:center;background:#fff;color:#54656F;font-size:.74rem;font-weight:650;border-radius:8px;padding:4px 10px;box-shadow:0 1px .5px rgba(11,20,26,.13);text-transform:uppercase;letter-spacing:.03em}
-.bulle-tag{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:750;color:#005C4B;text-transform:uppercase;letter-spacing:.05em;margin:6px 0 0 4px}
-.bulle-tag i{width:7px;height:7px;border-radius:50%;background:#00A884;box-shadow:0 0 0 3px rgba(0,168,132,.2)}
-.bulle{position:relative;max-width:90%;padding:7px 10px 21px;border-radius:9px;font-size:.92rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 1px .5px rgba(11,20,26,.13)}
-.bulle.recue{align-self:flex-start;background:#fff;border-top-left-radius:2px}
-.bulle.envoyee{align-self:flex-end;background:#D9FDD3;border-top-right-radius:2px;max-width:82%}
-.bulle time{position:absolute;right:9px;bottom:4px;display:flex;align-items:center;gap:3px;font-size:.7rem;color:#54656F;white-space:nowrap}
-.bulle time .ic{width:16px;height:16px;color:#8696A0;stroke-width:2.2;transition:color .35s var(--ease-out)}
-.bulle.lu time .ic{color:#53BDEB}
-.bulle.brouillon{outline:2px dashed rgba(0,128,105,.5);outline-offset:4px}
-.bulle.vide{color:#54656F;font-style:italic}
-.wa-quick{align-self:flex-end;display:inline-flex;align-items:center;gap:8px;min-height:44px;border:0;background:#fff;color:#005C4B;font-weight:700;font-size:.9rem;border-radius:999px;padding:10px 15px;box-shadow:0 1px .5px rgba(11,20,26,.13),0 0 0 2px rgba(0,128,105,.28)}
-.wa-quick .ic{width:17px;height:17px;stroke-width:2.6}
-.wa-foot{display:flex;align-items:center;gap:8px;padding:8px 10px;background:#F0F2F5}
-.wa-input{flex:1;background:#fff;border-radius:999px;padding:9px 14px;color:#667781;font-size:.9rem}
-.wa-send{width:40px;height:40px;flex:none;border-radius:50%;background:var(--wa-deep);color:#fff;display:grid;place-items:center;overflow:hidden}
-.wa-send .ic{width:18px;height:18px}
-.demo-note{margin-top:22px;text-align:center;color:#A3ABBD;font-size:.92rem}
-.vol{position:fixed;left:0;top:0;z-index:60;width:30px;height:30px;border-radius:50%;object-fit:contain;background:#FFF1E4;padding:2px;box-shadow:0 6px 14px -4px rgba(60,30,10,.45);pointer-events:none;will-change:transform}
-@media (min-width:920px){.demo-grid{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:28px;align-items:stretch}.demo-col-wa{display:flex;flex-direction:column}.demo-col-wa .wa{flex:1}}
 
 /* Inclus */
 .feat-grid{display:grid;gap:14px;margin:40px 0 0;padding:0;list-style:none}
@@ -293,7 +159,7 @@ p{margin:0;text-wrap:pretty}
 .feat-ic .ic{width:22px;height:22px}
 .feat h3{font-size:1.14rem;margin-top:16px;letter-spacing:-.015em}
 .feat p{margin-top:6px;color:var(--ink-3);font-size:.95rem;line-height:1.5}
-.tag{position:absolute;top:20px;right:16px;font-size:.72rem;font-weight:750;color:var(--violet-ink);background:var(--violet-soft);border-radius:999px;padding:3px 9px}
+.tag{position:absolute;top:20px;right:16px;font-size:.72rem;font-weight:750;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
 @media (min-width:640px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){.feat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
 
@@ -301,7 +167,7 @@ p{margin:0;text-wrap:pretty}
 .methode{background:#FFFFFF;border-block:1px solid var(--line)}
 .steps{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:14px}
 .step{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px 26px}
-.step-n{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1;letter-spacing:-.04em;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+.step-n{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1;letter-spacing:-.04em;color:var(--brand);display:inline-block}
 .step h3{font-size:1.28rem;margin-top:14px}
 .step p{margin-top:8px;color:var(--ink-3)}
 .step-meta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.86rem;font-weight:680;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:5px 11px}
@@ -311,8 +177,8 @@ p{margin:0;text-wrap:pretty}
 /* Tarifs */
 .plans{display:grid;gap:18px;margin-top:48px;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:30px 24px 26px;box-shadow:var(--sh-1)}
-.plan.pro{border:2px solid transparent;background:linear-gradient(#fff,#fff) padding-box,var(--grad) border-box;box-shadow:var(--sh-3)}
-.plan-badge{position:absolute;top:-13px;left:22px;background:var(--grad);color:#fff;font-weight:750;font-size:.78rem;border-radius:999px;padding:5px 12px}
+.plan.pro{border:2px solid var(--brand);background:#fff;box-shadow:var(--sh-3)}
+.plan-badge{position:absolute;top:-13px;left:22px;background:var(--brand);color:#fff;font-weight:750;font-size:.78rem;border-radius:999px;padding:5px 12px}
 .plan h3{font-size:1.4rem}
 .plan-desc{color:var(--ink-3);font-size:.96rem;margin-top:6px}
 .price{margin-top:22px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
@@ -350,7 +216,7 @@ p{margin:0;text-wrap:pretty}
 .direct .fleche{margin-left:auto;color:var(--ink-3);width:20px;height:20px}
 .d-wa .d-ic{background:var(--wa);color:#fff}
 .d-tel .d-ic{background:var(--brand-soft);color:var(--brand)}
-.d-mail .d-ic{background:var(--violet-soft);color:var(--violet-ink)}
+.d-mail .d-ic{background:#EEF0F3;color:var(--ink-2)}
 .zone{margin-top:20px;display:flex;align-items:center;gap:8px;color:var(--ink-3);font-size:.95rem}
 .zone .ic{width:18px;height:18px}
 .form-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:26px 20px;box-shadow:var(--sh-2)}
@@ -400,19 +266,15 @@ p{margin:0;text-wrap:pretty}
 .fab span{display:none}
 .fab.cache{opacity:0;transform:translateY(18px);visibility:hidden;pointer-events:none;transition:transform .2s var(--ease-in),opacity .2s var(--ease-in),visibility 0s linear .2s}
 @media (min-width:760px){.fab{padding:0 20px 0 16px}.fab span{display:inline}}
-@media (prefers-reduced-motion:reduce){.fab.cache{transform:none}.seg::before,.faq-list summary .ic{transition:none}}
+@media (prefers-reduced-motion:reduce){.fab.cache{transform:none}.faq-list summary .ic{transition:none}}
 
 /* Mouvement : réponse immédiate, entrées qui décélèrent, sorties qui accélèrent, petit ressort à l'arrivée.
    Tout est coupé si le visiteur a demandé moins d'animations sur son appareil. */
 @media (prefers-reduced-motion:no-preference){
   .js .reveal{opacity:0;translate:0 18px;transition-property:opacity,translate,transform,box-shadow,border-color;transition-duration:.5s,.5s,.3s,.3s,.2s;transition-timing-function:var(--ease-out);transition-delay:var(--d,0s),var(--d,0s),0s,0s,0s}
   .js .reveal.vu{opacity:1;translate:none}
-  .notif{animation:arrivee .55s .35s both var(--spring)}
-  .badge-float{animation:arrivee .55s .6s both var(--spring)}
-  .hl{animation:trait .6s .15s both var(--ease-out)}
   .btn:active{transform:scale(.96);transition-duration:.08s;transition-timing-function:var(--ease-out)}
   .direct a:active{transform:scale(.98);transition-duration:.08s}
-  .qty button:active:not(:disabled){transform:scale(.84);transition-duration:.06s;transition-timing-function:var(--ease-out)}
   .fab:active{transform:scale(.92);transition-duration:.08s}
   .menu-btn .ic{transition:transform .35s var(--spring)}
   .menu-btn[aria-expanded="true"] .ic{transform:rotate(90deg)}
@@ -423,11 +285,6 @@ p{margin:0;text-wrap:pretty}
   .mobile-menu a:nth-child(4){animation-delay:.09s}
   .mobile-menu a:nth-child(5){animation-delay:.12s}
   .faq-list details[open] > p{animation:deplie .32s var(--ease-out)}
-  .steps-mini.vivant li.actif b{animation:pop .42s var(--spring)}
-  .steps-mini.vivant li.fait b{animation:pop-ok .42s var(--spring)}
-  .bulle.envoyee:not([hidden]){animation:envoi .45s both var(--ease-out);transform-origin:100% 100%}
-  #wa-repondre:not([hidden]){animation:appel 1s .4s 2 var(--ease-out)}
-  .btn-wa.appel{animation:appel-vert 1s 2 var(--ease-out)}
   .err:not(:empty){animation:erreur .25s var(--ease-out)}
   .form-ok:not([hidden]) .ok-ic{animation:pop .5s var(--spring)}
   .form-ok:not([hidden]) .ok-ic .ic{stroke-dasharray:22;stroke-dashoffset:22;animation:trace .45s .25s forwards var(--ease-out)}
@@ -441,15 +298,9 @@ p{margin:0;text-wrap:pretty}
   .btn:hover .go,.direct a:hover .fleche,.mobile-menu a:hover .ic{animation:elan .42s forwards var(--ease-out)}
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) and (min-width:960px){.plan.pro:hover{transform:translateY(-16px)}}
-@keyframes arrivee{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:none}}
-@keyframes trait{from{background-size:0 .2em}to{background-size:100% .2em}}
 @keyframes deroule{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes deplie{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes pop{from{transform:scale(.5)}to{transform:none}}
-@keyframes pop-ok{from{transform:scale(.5) rotate(-30deg)}to{transform:none}}
-@keyframes envoi{0%{opacity:0;transform:translate(14px,14px) scale(.9)}60%{opacity:1;transform:translate(0,-2px) scale(1.012)}100%{opacity:1;transform:none}}
-@keyframes appel{from{box-shadow:0 1px .5px rgba(11,20,26,.13),0 0 0 2px rgba(0,128,105,.28),0 0 0 0 rgba(0,168,132,.5)}to{box-shadow:0 1px .5px rgba(11,20,26,.13),0 0 0 2px rgba(0,128,105,.28),0 0 0 14px rgba(0,168,132,0)}}
-@keyframes appel-vert{from{box-shadow:0 12px 26px -14px rgba(37,211,102,.95),0 0 0 0 rgba(37,211,102,.55)}to{box-shadow:0 12px 26px -14px rgba(37,211,102,.95),0 0 0 16px rgba(37,211,102,0)}}
 @keyframes erreur{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes trace{to{stroke-dashoffset:0}}
 @keyframes tourne{to{transform:rotate(1turn)}}
@@ -464,16 +315,12 @@ p{margin:0;text-wrap:pretty}
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-  <symbol id="i-checks" viewBox="0 0 24 24"><path d="M2.5 12.5l4 4L15 8M10.5 16.5l1 1L21.5 8"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" stroke="none"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/><path d="m3 7 9 6 9-6"/></symbol>
-  <symbol id="i-store" viewBox="0 0 24 24"><path d="M3.5 9.5 5 4h14l1.5 5.5M4 9.5V20h16V9.5M10 20v-5h4v5M3.5 9.5a2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.6 0 2.8 2.8 0 0 0 5.8 0"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h5"/></symbol>
   <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.55L3 20.5l1.45-5.3A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01" stroke-width="2.6"/></symbol>
   <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></symbol>
@@ -482,9 +329,6 @@ p{margin:0;text-wrap:pretty}
   <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2.5 4.5 13.5H11l-1 8 8.5-11H12l1-8z"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.8c0 4.6-3.2 7.8-7.5 9.2-4.3-1.4-7.5-4.6-7.5-9.2V6L12 3z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
   <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-3-3L5 17v3z"/><path d="m14.5 7.5 3 3"/></symbol>
-  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21.5 2.5 10.5 13.5M21.5 2.5l-7 19-4-8-8-4 19-7z"/></symbol>
-  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
-  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8L12 3z"/></symbol>
 </svg>
 
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -493,7 +337,7 @@ p{margin:0;text-wrap:pretty}
   <div class="container nav">
     <a class="brand" href="#top" aria-label="ConvertWEB, retour en haut de la page"><svg aria-hidden="true"><use href="#logo"/></svg>ConvertWEB</a>
     <ul class="nav-links">
-      <li><a href="#demo">Comment ça marche</a></li>
+      <li><a href="#methode">Comment ça marche</a></li>
       <li><a href="#inclus">Ce qui est inclus</a></li>
       <li><a href="#tarifs">Tarifs</a></li>
       <li><a href="#faq">FAQ</a></li>
@@ -501,7 +345,7 @@ p{margin:0;text-wrap:pretty}
     <a class="btn btn-primary btn-sm nav-cta" href="#contact"><span class="cta-long">Devis gratuit</span><span class="cta-court">Devis</span></a>
     <button class="menu-btn" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="mobile-menu" id="menu-mobile" aria-label="Menu" hidden>
-      <a href="#demo">Comment ça marche<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#methode">Comment ça marche<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a href="#inclus">Ce qui est inclus<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a href="#tarifs">Tarifs<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a href="#faq">Questions fréquentes<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -513,60 +357,19 @@ p{margin:0;text-wrap:pretty}
 <main id="contenu">
 <section class="hero" id="top" aria-labelledby="titre">
   <div class="container">
-    <div class="hero-grid">
-      <div>
-        <span class="pill"><span class="dot" aria-hidden="true"></span>Sites web pour fast-foods &amp; restaurants</span>
-        <h1 id="titre">Des commandes en direct, <span class="hl">sans commission.</span></h1>
-        <p class="lead">On crée le site de votre restaurant&nbsp;: votre carte, vos photos et un panier. Vos clients commandent en quelques secondes, et la commande arrive toute prête sur votre WhatsApp.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="#contact">Demander mon devis gratuit<svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-ghost" href="#demo"><svg class="ic" aria-hidden="true"><use href="#i-play"/></svg>Essayer la démo</a>
-        </div>
-        <ul class="reassure">
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>En ligne en 5 à 10&nbsp;jours</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Sans engagement</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Dès 195&nbsp;€</li>
-        </ul>
-      </div>
-
-      <div class="hero-visual" aria-hidden="true">
-        <div class="device">
-          <div class="phone">
-            <div class="screen">
-              <div class="ps">
-                <div class="ps-top">
-                  <div class="ps-status"><span>19:02</span><svg viewBox="0 0 34 12"><rect x="0" y="7" width="3" height="5" rx="1" fill="#fff"/><rect x="4.5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="9" y="3" width="3" height="9" rx="1" fill="#fff"/><rect x="13.5" y="1" width="3" height="11" rx="1" fill="#fff"/><rect x="20.5" y="1.5" width="11.5" height="9" rx="2.5" fill="none" stroke="#fff" stroke-opacity=".55"/><rect x="22" y="3" width="7.5" height="6" rx="1.4" fill="#fff"/><rect x="32.6" y="4.5" width="1.4" height="3" rx=".7" fill="#fff" fill-opacity=".55"/></svg></div>
-                  <div class="ps-name"><span class="ps-logo">LC</span><div><strong>Le Comptoir</strong><span><i></i>Ouvert · jusqu’à 23&nbsp;h</span></div></div>
-                </div>
-                <div class="ps-promo"><small>Formule midi</small><b>Burger, frites et boisson</b><em>11,90&nbsp;€</em><img src="assets/img/burger-double-160.webp" width="122" height="160" alt=""></div>
-                <div class="ps-chips"><span class="on">Tous</span><span>Burgers</span><span>Tacos</span><span>Kebabs</span></div>
-                <ul class="ps-items">
-                  <li><img src="assets/img/tacos-160.webp" width="160" height="139" alt=""><div><b>Tacos XL</b><small>2 viandes, frites, sauce fromagère</small><i>8,50&nbsp;€</i></div><span class="ps-add ok">1</span></li>
-                  <li><img src="assets/img/kebab-160.webp" width="160" height="86" alt=""><div><b>Kebab</b><small>Pain maison, salade, tomates</small><i>7,00&nbsp;€</i></div><span class="ps-add ok">1</span></li>
-                  <li><img src="assets/img/bucket-160.webp" width="160" height="118" alt=""><div><b>Frites maison</b><small>La grande portion</small><i>3,00&nbsp;€</i></div><span class="ps-add">+</span></li>
-                </ul>
-                <div class="ps-cart"><span>2 articles · 15,50&nbsp;€</span><b>Commander<svg viewBox="0 0 24 24" class="ic-fill"><use href="#i-wa"/></svg></b></div>
-              </div>
-            </div>
-          </div>
-          <div class="notif">
-            <span class="notif-ic"><svg class="ic-fill"><use href="#i-wa"/></svg></span>
-            <div>
-              <div class="notif-head"><span>WhatsApp</span><span>maintenant</span></div>
-              <strong>Nouvelle commande · Sofiane</strong>
-              <p>1 × Tacos XL — 8,50&nbsp;€<br>1 × Kebab — 7,00&nbsp;€<br>Total&nbsp;: 15,50&nbsp;€ · retrait 19&nbsp;h&nbsp;30</p>
-            </div>
-          </div>
-          <div class="badge-float"><span><svg class="ic"><use href="#i-check"/></svg></span>0&nbsp;% de commission</div>
-        </div>
-      </div>
+    <p class="surtitre">Sites pour fast-foods et restaurants <span class="lieu">Montereau-Fault-Yonne (77)</span></p>
+    <h1 id="titre">Des commandes <span class="nw">en direct,</span> sans commission.</h1>
+    <p class="lead">On crée le site de votre restaurant&nbsp;: votre carte, vos photos et un panier. Vos clients commandent en quelques secondes, et la commande arrive toute prête sur votre WhatsApp.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#contact">Demander mon devis gratuit<svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-ghost" href="https://wa.me/33763676191?text=Bonjour%20ConvertWEB%2C%20je%20souhaite%20un%20devis%20pour%20mon%20restaurant." target="_blank" rel="noopener"><svg class="ic ic-fill ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Écrire sur WhatsApp</a>
     </div>
 
     <ul class="stats">
       <li><b>0&nbsp;%</b><span>de commission sur vos commandes</span></li>
       <li><b>5 à 10&nbsp;j</b><span>pour mettre votre site en ligne</span></li>
       <li><b>24&nbsp;h</b><span>pour vos modifications (jours ouvrés)</span></li>
-      <li><b>195&nbsp;€</b><span>pour démarrer, puis dès 19&nbsp;€/mois</span></li>
+      <li><b>195&nbsp;€</b><span>pour démarrer, puis dès 19&nbsp;€/mois, sans engagement</span></li>
     </ul>
   </div>
 </section>
@@ -599,105 +402,6 @@ p{margin:0;text-wrap:pretty}
       </div>
     </div>
     <p class="vs-note reveal">Vous pouvez garder les applis pour la livraison&nbsp;: votre site sert à faire commander vos habitués en direct, sans intermédiaire.</p>
-  </div>
-</section>
-
-<section class="section demo" id="demo" aria-labelledby="demo-titre">
-  <div class="container">
-    <div class="sec-head center reveal">
-      <span class="eyebrow">Démo interactive</span>
-      <h2 id="demo-titre">Essayez&nbsp;: passez une commande.</h2>
-      <p>D’un côté, le site de votre restaurant, tel que vos clients le voient. De l’autre, le WhatsApp du restaurant. Ajoutez des plats, puis envoyez.</p>
-    </div>
-    <ol class="steps-mini reveal">
-      <li><b><span>1</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></b>Le client choisit sur votre site</li>
-      <li><b><span>2</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></b>Il envoie sa commande</li>
-      <li><b><span>3</span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></b>Vous confirmez sur WhatsApp</li>
-    </ol>
-
-    <div class="demo-grid">
-      <div class="reveal">
-        <p class="demo-label"><svg class="ic" aria-hidden="true"><use href="#i-store"/></svg>Le site de votre restaurant</p>
-        <div class="shop" id="shop">
-          <div class="shop-bar" aria-hidden="true"><i></i><i></i><i></i><span class="shop-url">votre-restaurant.fr</span></div>
-          <div class="shop-head">
-            <div><h3>Le Comptoir</h3><p>Burgers · Tacos · Kebabs</p></div>
-            <span class="open"><i aria-hidden="true"></i>Ouvert</span>
-          </div>
-          <ul class="plats">
-            <li class="plat choisi" data-nom="Double Cheese" data-prix="9.9">
-              <img src="assets/img/burger-double-160.webp" width="122" height="160" alt="" loading="lazy" decoding="async">
-              <div><h4>Double Cheese</h4><p>2 steaks, cheddar, sauce maison</p><p class="prix">9,90&nbsp;€</p></div>
-              <div class="qty"><button type="button" class="moins" data-delta="-1" aria-label="Retirer un Double Cheese"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="q" aria-hidden="true">1</span><button type="button" data-delta="1" aria-label="Ajouter un Double Cheese"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
-            </li>
-            <li class="plat" data-nom="Tacos XL" data-prix="8.5">
-              <img src="assets/img/tacos-160.webp" width="160" height="139" alt="" loading="lazy" decoding="async">
-              <div><h4>Tacos XL</h4><p>2 viandes, frites, sauce fromagère</p><p class="prix">8,50&nbsp;€</p></div>
-              <div class="qty"><button type="button" class="moins" data-delta="-1" aria-label="Retirer un Tacos XL" disabled><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="q" aria-hidden="true">0</span><button type="button" data-delta="1" aria-label="Ajouter un Tacos XL"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
-            </li>
-            <li class="plat" data-nom="Kebab" data-prix="7">
-              <img src="assets/img/kebab-160.webp" width="160" height="86" alt="" loading="lazy" decoding="async">
-              <div><h4>Kebab</h4><p>Pain maison, salade, tomates, oignons</p><p class="prix">7,00&nbsp;€</p></div>
-              <div class="qty"><button type="button" class="moins" data-delta="-1" aria-label="Retirer un Kebab" disabled><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="q" aria-hidden="true">0</span><button type="button" data-delta="1" aria-label="Ajouter un Kebab"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
-            </li>
-            <li class="plat choisi" data-nom="Frites maison" data-prix="3">
-              <img src="assets/img/bucket-160.webp" width="160" height="118" alt="" loading="lazy" decoding="async">
-              <div><h4>Frites maison</h4><p>La grande portion</p><p class="prix">3,00&nbsp;€</p></div>
-              <div class="qty"><button type="button" class="moins" data-delta="-1" aria-label="Retirer une portion de frites"><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="q" aria-hidden="true">1</span><button type="button" data-delta="1" aria-label="Ajouter une portion de frites"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
-            </li>
-            <li class="plat" data-nom="Boisson 33 cl" data-prix="2">
-              <img src="assets/img/boisson-160.webp" width="134" height="160" alt="" loading="lazy" decoding="async">
-              <div><h4>Boisson 33&nbsp;cl</h4><p>Coca, Fanta, Ice Tea…</p><p class="prix">2,00&nbsp;€</p></div>
-              <div class="qty"><button type="button" class="moins" data-delta="-1" aria-label="Retirer une boisson" disabled><svg class="ic" aria-hidden="true"><use href="#i-minus"/></svg></button><span class="q" aria-hidden="true">0</span><button type="button" data-delta="1" aria-label="Ajouter une boisson"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></button></div>
-            </li>
-          </ul>
-          <div class="shop-opts">
-            <fieldset class="seg-wrap">
-              <legend class="sr-only">Mode de commande</legend>
-              <div class="seg">
-                <label><input type="radio" name="mode" value="à emporter" checked>À emporter</label>
-                <label><input type="radio" name="mode" value="sur place">Sur place</label>
-              </div>
-            </fieldset>
-            <div class="opt-row">
-              <label>Heure<select id="d-heure"><option>Au plus vite</option><option>19 h 30</option><option>20 h 00</option></select></label>
-              <label>Prénom<input id="d-prenom" type="text" value="Sofiane" maxlength="20" autocomplete="off" spellcheck="false"></label>
-            </div>
-          </div>
-          <div class="shop-foot">
-            <div class="shop-total"><span>Total</span><b id="d-total">12,90&nbsp;€</b></div>
-            <button type="button" class="btn btn-wa" id="d-envoyer"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-wa"/></svg>Commander</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="reveal demo-col-wa">
-        <p class="demo-label"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-wa"/></svg>Le WhatsApp du restaurant</p>
-        <div class="wa">
-          <div class="wa-head"><svg class="ic" aria-hidden="true"><use href="#i-back"/></svg><span class="wa-av" id="wa-av" aria-hidden="true">S</span><div><strong id="wa-nom">Sofiane</strong><small>en ligne</small></div></div>
-          <div class="wa-body">
-            <span class="wa-day">Aujourd’hui</span>
-            <span class="bulle-tag" id="wa-tag"><i aria-hidden="true"></i>Aperçu en direct</span>
-            <div class="bulle recue brouillon" id="wa-commande"><span id="wa-texte">Bonjour Le Comptoir, je souhaite commander à emporter&nbsp;:
-
-• 1 × Double Cheese — 9,90&nbsp;€
-• 1 × Frites maison — 3,00&nbsp;€
-
-Total&nbsp;: 12,90&nbsp;€
-Heure&nbsp;: Au plus vite
-Prénom&nbsp;: Sofiane
-
-Paiement au comptoir. Merci&nbsp;!</span><time id="wa-heure"></time></div>
-            <button type="button" class="wa-quick" id="wa-repondre" hidden><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Répondre «&nbsp;C’est noté&nbsp;»</button>
-            <div class="bulle envoyee" id="wa-reponse" hidden><span id="wa-reponse-texte"></span><time><span id="wa-reponse-heure"></span><svg class="ic" aria-hidden="true"><use href="#i-checks"/></svg></time></div>
-            <button type="button" class="wa-quick" id="wa-rejouer" hidden>Recommencer la démo</button>
-          </div>
-          <div class="wa-foot" aria-hidden="true"><span class="wa-input">Message</span><span class="wa-send"><svg class="ic"><use href="#i-send"/></svg></span></div>
-        </div>
-      </div>
-    </div>
-    <p class="demo-note">Démonstration&nbsp;: rien n’est envoyé. Sur votre site, le bouton ouvre vraiment WhatsApp avec la commande déjà écrite.</p>
-    <p class="sr-only" id="demo-annonce" aria-live="polite"></p>
   </div>
 </section>
 
@@ -874,7 +578,7 @@ Paiement au comptoir. Merci&nbsp;!</span><time id="wa-heure"></time></div>
       <div>
         <h2>Le site</h2>
         <ul>
-          <li><a href="#demo">Comment ça marche</a></li>
+          <li><a href="#methode">Comment ça marche</a></li>
           <li><a href="#inclus">Ce qui est inclus</a></li>
           <li><a href="#tarifs">Tarifs</a></li>
           <li><a href="#faq">Questions fréquentes</a></li>
