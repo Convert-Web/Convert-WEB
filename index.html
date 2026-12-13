@@ -116,6 +116,8 @@ p{margin:0;text-wrap:pretty}
 @media (min-width:560px){.lieu{display:inline}.lieu::before{content:"· "}}
 .nw{white-space:nowrap}
 .hero h1{font-size:clamp(2.45rem,7vw,5.5rem);margin-top:14px;font-weight:800;letter-spacing:-.04em;line-height:.98}
+/* Petits téléphones : le titre rétrécit juste assez pour garder « sans commission. » sur une ligne */
+@media (max-width:374px){.hero h1{font-size:min(2.45rem,calc((100vw - 46px)/8.3))}}
 .lead{font-size:clamp(1.07rem,2.6vw,1.27rem);line-height:1.55;color:var(--ink-2);margin-top:22px;max-width:34em}
 .hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .hero-ctas .ic-wa{color:#1DA851}
@@ -358,7 +360,7 @@ p{margin:0;text-wrap:pretty}
 <section class="hero" id="top" aria-labelledby="titre">
   <div class="container">
     <p class="surtitre">Sites pour fast-foods et restaurants <span class="lieu">Montereau-Fault-Yonne (77)</span></p>
-    <h1 id="titre">Des commandes <span class="nw">en direct,</span> sans commission.</h1>
+    <h1 id="titre">Des commandes <span class="nw">en direct,</span> <span class="nw">sans commission.</span></h1>
     <p class="lead">On crée le site de votre restaurant&nbsp;: votre carte, vos photos et un panier. Vos clients commandent en quelques secondes, et la commande arrive toute prête sur votre WhatsApp.</p>
     <div class="hero-ctas">
       <a class="btn btn-primary" href="#contact">Demander mon devis gratuit<svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
