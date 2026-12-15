@@ -10,6 +10,71 @@
   /* iOS n'affiche l'état « appuyé » (:active) qu'avec un écouteur tactile : retour visuel immédiat au toucher */
   document.addEventListener('touchstart', () => {}, { passive: true });
 
+  /* Le ticket, feuille froissée : de temps en temps un coup de vent la soulève de gauche à droite,
+     puis elle se repose, jamais tout à fait à la même place. Rien si moins d'animations est demandé. */
+  const clip = $('.ticket-clip');
+  const feuille = $('.ticket');
+  if (clip && feuille && !reduit && typeof clip.animate === 'function') {
+    const force = document.getElementById('vent-force');
+    const decale = document.getElementById('vent-dx');
+    const reflet = $('.pli', feuille);
+    const hasard = (a, b) => a + Math.random() * (b - a);
+    let pose = { r: 0, x: 0 };
+    let visible = true;
+    let enCours = false;
+    const t = (r, x, y = 0, ry = 0, sk = 0) =>
+      `perspective(900px) translate(${x}px, ${y}px) rotateY(${ry}deg) rotate(${r}deg) skewY(${sk}deg)`;
+
+    const coupDeVent = () => {
+      if (enCours || !visible || document.hidden) return;
+      enCours = true;
+      const p = pose;
+      const n = { r: Math.max(-2.2, Math.min(2.2, p.r + hasard(-1.6, 1.6))), x: Math.max(-6, Math.min(6, p.x + hasard(-3, 4))) };
+      const duree = hasard(2300, 2900);
+      const souffle = hasard(1.1, 1.5);
+      const mouvement = clip.animate([
+        { transform: t(p.r, p.x), offset: 0 },
+        { transform: t(p.r - 1.2 * souffle, p.x + 3, -2, -13 * souffle, 1.6), offset: 0.12, easing: 'ease-in-out' },
+        { transform: t(p.r + 3.2 * souffle, p.x + 16 * souffle, -5, 9 * souffle, -2.2), offset: 0.3, easing: 'ease-in-out' },
+        { transform: t(p.r + 1.4, p.x + 11, -2, -5 * souffle, 1.1), offset: 0.47, easing: 'ease-in-out' },
+        { transform: t(n.r - 0.6, n.x + 5, 0, 2.6, -0.5), offset: 0.64, easing: 'ease-in-out' },
+        { transform: t(n.r + 0.25, n.x + 1, 0, -0.9, 0.2), offset: 0.82, easing: 'ease-in-out' },
+        { transform: t(n.r, n.x), offset: 1 }
+      ], { duration: duree, fill: 'forwards' });
+      if (reflet) reflet.animate([
+        { opacity: 0, backgroundPosition: '100% 0' },
+        { opacity: 1, offset: 0.2 },
+        { opacity: 0.8, offset: 0.55 },
+        { opacity: 0, backgroundPosition: '0% 0' }
+      ], { duration: duree * 0.75, easing: 'ease-out' });
+
+      /* Les plis ondulent : la vague traverse la feuille de gauche à droite */
+      if (force && decale) feuille.classList.add('vent');
+      const onde = () => {
+        const k = mouvement.playState === 'finished' ? 1 : Math.min(1, (Number(mouvement.currentTime) || 0) / duree);
+        if (force && decale) {
+          const intensite = Math.sin(Math.PI * Math.min(1, k / 0.8)) * (k < 0.8 ? 1 : 0);
+          force.setAttribute('scale', (14 * souffle * intensite).toFixed(2));
+          decale.setAttribute('dx', (-260 + 620 * k).toFixed(1));
+        }
+        if (k < 1) requestAnimationFrame(onde);
+        else {
+          if (force) force.setAttribute('scale', '0');
+          feuille.classList.remove('vent');
+          pose = n;
+          enCours = false;
+        }
+      };
+      requestAnimationFrame(onde);
+    };
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(clip);
+    }
+    const prochain = () => setTimeout(() => { coupDeVent(); prochain(); }, hasard(6500, 9500));
+    setTimeout(() => { coupDeVent(); prochain(); }, 3400);
+  }
+
   /* Année du pied de page */
   $$('[data-annee]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 
