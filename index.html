@@ -183,13 +183,13 @@ p{margin:0;text-wrap:pretty}
 @media (min-width:760px){.inclus-liste{grid-template-columns:1fr 1fr}}
 
 /* Méthode */
-.methode{background:#FFFFFF;border-block:1px solid var(--line)}
+
 .steps{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:14px}
-.step{background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:26px 22px 26px}
-.step-n{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1;letter-spacing:-.04em;color:var(--brand);display:inline-block}
+.step{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--r);padding:26px 22px 26px}
+.step-n{font-family:var(--display);font-weight:800;font-size:2.8rem;line-height:1;letter-spacing:-.04em;color:#8FB0FF;display:inline-block}
 .step h3{font-size:1.28rem;margin-top:14px}
-.step p{margin-top:8px;color:var(--ink-3)}
-.step-meta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.86rem;font-weight:680;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:5px 11px}
+.step p{margin-top:8px;color:#C3CAD8}
+.step-meta{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:.86rem;font-weight:680;color:#DCE6FF;background:rgba(143,176,255,.16);border-radius:999px;padding:5px 11px}
 .step-meta .ic{width:15px;height:15px}
 @media (min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.step{padding:30px 28px}}
 
@@ -278,6 +278,49 @@ p{margin:0;text-wrap:pretty}
 .hero-vue{display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:650;color:var(--ink);font-size:1rem}
 .hero-vue .ic{color:var(--ok);width:20px;height:20px;stroke-width:2.6}
 @media (max-width:479px){.hero-vue{justify-content:center}}
+
+
+/* Étages : des bandes pleine largeur, chacune sa couleur, qui montent sur la précédente */
+.etage{position:relative;border-radius:36px 36px 0 0;margin-top:-36px}
+.e-blanc{background:#fff}
+.e-creme{background:var(--bg)}
+.e-bleu{background:#E8EEFF}
+.e-nuit{background:var(--dark);color:#fff}
+.e-nuit .sec-head p{color:#C3CAD8}
+.e-nuit :focus-visible{outline-color:#fff}
+.e-blanc .faq-list details{background:var(--bg)}
+.section.etage{padding-bottom:calc(clamp(72px,10vw,124px) + 36px)}
+.footer.etage{padding-top:92px}
+@media (max-width:640px){.etage{border-radius:24px 24px 0 0;margin-top:-24px}.section.etage{padding-bottom:calc(clamp(72px,10vw,124px) + 24px)}}
+
+/* Haut de page en bleu */
+.hero{background:var(--brand-ink);color:#fff;padding-bottom:96px}
+.hero .surtitre{color:rgba(255,255,255,.9)}
+.hero .lead{color:rgba(255,255,255,.94)}
+.hero .btn-primary{background:#fff;color:var(--brand-ink);box-shadow:0 14px 30px -14px rgba(5,20,80,.55)}
+.hero .btn-primary:hover{background:#EEF3FF}
+.hero .hero-vue{color:#fff}
+.hero .hero-vue .ic{color:#fff}
+.hero .hero-alt{color:rgba(255,255,255,.9)}
+.hero .hero-alt a{color:#fff}
+.hero .hero-alt .ic-wa{color:#fff}
+.hero .prix-ligne{color:rgba(255,255,255,.92);border-top-color:rgba(255,255,255,.3)}
+.hero :focus-visible{outline-color:#fff}
+@media (min-width:960px){.hero{padding-bottom:132px}}
+
+/* Arrivée du haut de page : les lignes montent l'une après l'autre */
+@media (prefers-reduced-motion:no-preference){
+  .hero .container>*{animation:monte .7s both var(--ease-out)}
+  .hero .container>:nth-child(2){animation-delay:.06s}
+  .hero .container>:nth-child(3){animation-delay:.14s}
+  .hero .container>:nth-child(4){animation-delay:.22s}
+  .hero .container>:nth-child(5){animation-delay:.28s}
+  .hero .container>:nth-child(6){animation-delay:.34s}
+  .hero .container>:nth-child(7){animation-delay:.4s}
+  .js section.etage{transition:transform .8s var(--ease-out)}
+  .js section.etage.bas{transform:translateY(28px)}
+}
+@keyframes monte{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
 
 /* Pied de page */
 .footer{background:var(--dark);color:#C9CFDB;padding:56px 0 calc(30px + env(safe-area-inset-bottom))}
@@ -406,7 +449,7 @@ p{margin:0;text-wrap:pretty}
   </div>
 </section>
 
-<section class="section" id="pourquoi" aria-labelledby="pourquoi-titre">
+<section class="section etage e-blanc" id="pourquoi" aria-labelledby="pourquoi-titre">
   <div class="container">
     <div class="sec-head reveal">
       <h2 id="pourquoi-titre">Pourquoi avoir votre propre site&nbsp;?</h2>
@@ -436,7 +479,7 @@ p{margin:0;text-wrap:pretty}
   </div>
 </section>
 
-<section class="section" id="inclus" aria-labelledby="inclus-titre">
+<section class="section etage e-creme" id="inclus" aria-labelledby="inclus-titre">
   <div class="container">
     <div class="sec-head reveal">
       <h2 id="inclus-titre">Ce qui est compris</h2>
@@ -455,7 +498,7 @@ p{margin:0;text-wrap:pretty}
   </div>
 </section>
 
-<section class="section" id="nous" aria-labelledby="nous-titre">
+<section class="section etage e-bleu" id="nous" aria-labelledby="nous-titre">
   <div class="container">
     <div class="sec-head reveal">
       <h2 id="nous-titre">On ne fait que des sites de restaurants.</h2>
@@ -470,7 +513,7 @@ p{margin:0;text-wrap:pretty}
   </div>
 </section>
 
-<section class="section methode" id="methode" aria-labelledby="methode-titre">
+<section class="section etage e-nuit methode" id="methode" aria-labelledby="methode-titre">
   <div class="container">
     <div class="sec-head reveal">
       <h2 id="methode-titre">Comment ça se passe</h2>
@@ -483,7 +526,7 @@ p{margin:0;text-wrap:pretty}
   </div>
 </section>
 
-<section class="section" id="tarifs" aria-labelledby="tarifs-titre">
+<section class="section etage e-creme" id="tarifs" aria-labelledby="tarifs-titre">
   <div class="container">
     <div class="sec-head reveal">
       <h2 id="tarifs-titre">Tarifs</h2>
@@ -540,7 +583,7 @@ p{margin:0;text-wrap:pretty}
   </div>
 </section>
 
-<section class="section pt0" id="faq" aria-labelledby="faq-titre">
+<section class="section etage e-blanc" id="faq" aria-labelledby="faq-titre">
   <div class="container">
     <div class="sec-head reveal">
       <h2 id="faq-titre">Questions fréquentes</h2>
@@ -559,7 +602,7 @@ p{margin:0;text-wrap:pretty}
   </div>
 </section>
 
-<section class="section pt0" id="contact" aria-labelledby="contact-titre">
+<section class="section etage e-bleu" id="contact" aria-labelledby="contact-titre">
   <div class="container contact-grid">
     <div class="reveal">
       <div class="sec-head">
@@ -610,7 +653,7 @@ p{margin:0;text-wrap:pretty}
 </section>
 </main>
 
-<footer class="footer">
+<footer class="footer etage">
   <div class="container">
     <div class="foot-grid">
       <div class="foot-about">
