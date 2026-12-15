@@ -112,6 +112,26 @@
     zones.forEach(z => guet.observe(z));
   }
 
+  /* Calcul des commissions : tout se fait dans le navigateur, rien n'est envoyé */
+  const calc = $('#calc');
+  if (calc) {
+    const nb = $('#c-nb'), panier = $('#c-panier'), taux = $('#c-taux'), mois = $('#c-mois'), an = $('#c-an');
+    const euros = n => Math.round(n).toLocaleString('fr-FR').replace(/\s/g, '\u00a0') + '\u00a0€';
+    const lire = (el, max) => {
+      const v = parseFloat(String(el.value).replace(',', '.'));
+      return Number.isFinite(v) && v > 0 ? Math.min(v, max) : 0;
+    };
+    const calculer = () => {
+      const parAn = lire(nb, 5000) * lire(panier, 500) * (parseFloat(taux.value) || 0) / 100 * 52;
+      mois.textContent = euros(parAn / 12);
+      an.textContent = euros(parAn);
+    };
+    calc.addEventListener('submit', e => e.preventDefault());
+    calc.addEventListener('input', calculer);
+    calc.addEventListener('change', calculer);
+    calculer();
+  }
+
   /* Boutons des offres : préremplit l'offre dans le formulaire */
   const choixOffre = $('#f-offre');
   $$('[data-offre]').forEach(a => a.addEventListener('click', () => {

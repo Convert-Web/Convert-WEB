@@ -30,6 +30,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"ConvertWEB","alternateName":["Convert WEB","ConvertWeb","convertweb.fr"],"url":"https://www.convertweb.fr/","inLanguage":"fr-FR"}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Combien de temps faut-il pour créer mon site ?","acceptedAnswer":{"@type":"Answer","text":"Une fois vos contenus reçus (carte, photos, logo), votre site est prêt en 5 à 10 jours ouvrés pour les offres Essentiel et Restaurant Pro, et en 10 à 15 jours pour Premium, à cause de l’audit de référencement."}},
+{"@type":"Question","name":"Puis-je voir mon site avant de m’engager ?","acceptedAnswer":{"@type":"Answer","text":"Oui. On prépare une première version de votre site avec votre carte, et on vous la montre au restaurant, sur téléphone. Vous décidez ensuite, sans obligation."}},
 {"@type":"Question","name":"Comment fonctionnent les commandes WhatsApp ?","acceptedAnswer":{"@type":"Answer","text":"Le client compose sa commande sur votre site, puis appuie sur « Commander ». WhatsApp s’ouvre avec un message déjà écrit (plats, total, heure, prénom), qu’il vous envoie. Vous confirmez en répondant. Zéro commission, aucune application à installer."}},
 {"@type":"Question","name":"Est-ce que je peux garder Uber Eats ou Deliveroo ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Votre site ne vous oblige à rien arrêter : il permet à vos clients, surtout les habitués, de commander directement chez vous, sans commission."}},
 {"@type":"Question","name":"Puis-je modifier mon site après la mise en ligne ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les modifications (carte, prix, photos, horaires) sont incluses dans l’abonnement. Envoyez votre demande par WhatsApp ou par e-mail : c’est traité sous 24 h ouvrées."}},
@@ -254,6 +255,35 @@ p{margin:0;text-wrap:pretty}
 @media (min-width:640px){.form-card{padding:32px}.fields{grid-template-columns:1fr 1fr}.f-full{grid-column:1/-1}}
 @media (min-width:960px){.contact-grid{grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:56px}}
 
+
+/* Calcul des commissions */
+.calc{display:grid;gap:22px;margin-top:40px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:24px 20px;box-shadow:var(--sh-2)}
+.calc-champs{display:grid;gap:16px;align-content:start}
+.calc .field input,.calc .field select{font-size:1.1rem;font-weight:650}
+.calc-aide{color:var(--ink-3);font-size:.86rem;line-height:1.4}
+.calc-res{border-radius:var(--r);background:#FFF4EF;border:1px solid #F5D3C3;padding:22px 20px}
+.calc-res .k{display:block;color:#8A3A16;font-weight:650;font-size:.95rem}
+.calc-res output{display:block;margin-top:6px;font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,8vw,3.4rem);letter-spacing:-.045em;line-height:1;color:#B4410F}
+.calc-res .s{margin-top:8px;color:var(--ink-2)}
+.calc-nous{margin-top:18px;padding-top:16px;border-top:1px solid #F0D2C4;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:center}
+.calc-nous svg{width:32px;height:32px;grid-row:span 2}
+.calc-nous b{font-size:1.05rem;line-height:1.3}
+.calc-nous span{color:var(--ink-2);font-size:.95rem;line-height:1.4}
+.calc-note{margin-top:16px;color:var(--ink-3);font-size:.86rem;line-height:1.5}
+@media (min-width:860px){.calc{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px;padding:32px}.calc-res{padding:28px}}
+
+/* Pourquoi nous */
+.atouts{list-style:none;margin:40px 0 0;padding:0;display:grid;gap:14px;counter-reset:a}
+.atout{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:24px 22px;box-shadow:var(--sh-1)}
+.atout h3{font-size:1.22rem;display:flex;align-items:baseline;gap:12px}
+.atout h3::before{counter-increment:a;content:counter(a);font-size:.95rem;font-weight:800;color:var(--brand);min-width:1ch}
+.atout p{margin-top:8px;color:var(--ink-3);line-height:1.55}
+.atout.fort{border:2px solid var(--brand)}
+@media (min-width:760px){.atouts{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.atout{padding:28px 28px 30px}}
+.hero-vue{display:flex;align-items:center;gap:8px;margin-top:16px;font-weight:650;color:var(--ink);font-size:1rem}
+.hero-vue .ic{color:var(--ok);width:20px;height:20px;stroke-width:2.6}
+@media (max-width:479px){.hero-vue{justify-content:center}}
+
 /* Pied de page */
 .footer{background:var(--dark);color:#C9CFDB;padding:56px 0 calc(30px + env(safe-area-inset-bottom))}
 .foot-grid{display:grid;gap:32px}
@@ -299,6 +329,7 @@ p{margin:0;text-wrap:pretty}
 }
 /* Profondeur : à la souris, les cartes se soulèvent et leur ombre s'agrandit (même source de lumière partout) */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .atout:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
   .feat:hover,.step:hover,.direct a:hover{transform:translateY(-3px);box-shadow:var(--sh-2)}
   .plan:hover{transform:translateY(-4px);box-shadow:var(--sh-2)}
   .plan.pro:hover{box-shadow:var(--sh-3)}
@@ -344,6 +375,7 @@ p{margin:0;text-wrap:pretty}
   <div class="container nav">
     <a class="brand" href="#top" aria-label="ConvertWEB, retour en haut de la page"><svg aria-hidden="true"><use href="#logo"/></svg>ConvertWEB</a>
     <ul class="nav-links">
+      <li><a href="#nous">Pourquoi nous</a></li>
       <li><a href="#methode">Comment ça marche</a></li>
       <li><a href="#inclus">Ce qui est inclus</a></li>
       <li><a href="#tarifs">Tarifs</a></li>
@@ -352,6 +384,7 @@ p{margin:0;text-wrap:pretty}
     <a class="btn btn-primary btn-sm nav-cta" href="#contact"><span class="cta-long">Devis gratuit</span><span class="cta-court">Devis</span></a>
     <button class="menu-btn" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="mobile-menu" id="menu-mobile" aria-label="Menu" hidden>
+      <a href="#nous">Pourquoi nous<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a href="#methode">Comment ça marche<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a href="#inclus">Ce qui est inclus<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       <a href="#tarifs">Tarifs<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -370,6 +403,7 @@ p{margin:0;text-wrap:pretty}
     <div class="hero-ctas">
       <a class="btn btn-primary" href="#contact">Demander mon devis gratuit<svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     </div>
+    <p class="hero-vue"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vous voyez votre site avant de signer.</p>
     <p class="hero-alt">Vous préférez écrire&nbsp;? <a href="https://wa.me/33763676191?text=Bonjour%20ConvertWEB%2C%20je%20souhaite%20un%20devis%20pour%20mon%20restaurant." target="_blank" rel="noopener"><svg class="ic ic-fill ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Écrivez-nous sur WhatsApp</a></p>
 
     <ul class="stats">
@@ -412,6 +446,35 @@ p{margin:0;text-wrap:pretty}
   </div>
 </section>
 
+<section class="section pt0" id="calcul" aria-labelledby="calcul-titre">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Faites le calcul</span>
+      <h2 id="calcul-titre">Combien vous coûtent les commissions&nbsp;?</h2>
+      <p>Mettez vos propres chiffres. Rien n’est envoyé ni enregistré&nbsp;: le calcul se fait sur votre écran.</p>
+    </div>
+    <form class="calc reveal" id="calc" aria-label="Calcul des commissions">
+      <div class="calc-champs">
+        <div class="field"><label for="c-nb">Commandes par semaine sur les applis</label><input id="c-nb" type="number" inputmode="numeric" min="0" max="5000" step="1" value="30"></div>
+        <div class="field"><label for="c-panier">Panier moyen (en €)</label><input id="c-panier" type="number" inputmode="decimal" min="0" max="500" step="0.5" value="15"></div>
+        <div class="field"><label for="c-taux">Commission prélevée par l’appli</label>
+          <select id="c-taux" aria-describedby="c-aide"><option value="15">15&nbsp;%</option><option value="20">20&nbsp;%</option><option value="25" selected>25&nbsp;%</option><option value="30">30&nbsp;%</option><option value="35">35&nbsp;%</option></select>
+          <span class="calc-aide" id="c-aide">Le taux exact est sur votre facture Uber&nbsp;Eats ou Deliveroo.</span>
+        </div>
+      </div>
+      <div class="calc-res">
+        <div aria-live="polite">
+          <span class="k">Chaque mois, les applis gardent environ</span>
+          <output id="c-mois" for="c-nb c-panier c-taux">488&nbsp;€</output>
+          <p class="s">soit <b id="c-an">5&nbsp;850&nbsp;€</b> par an, rien qu’en commission.</p>
+        </div>
+        <div class="calc-nous"><svg aria-hidden="true"><use href="#logo"/></svg><b>Avec votre site&nbsp;: 0&nbsp;€ de commission</b><span>Restaurant Pro, c’est 35&nbsp;€ par mois, que vous receviez 10 ou 1&nbsp;000 commandes.</span></div>
+        <p class="calc-note">Estimation sur 52&nbsp;semaines, hors TVA et frais de service des applis. Vous n’êtes pas obligé de quitter les applis&nbsp;: chaque commande d’habitué qui passe par votre site, c’est la commission en moins.</p>
+      </div>
+    </form>
+  </div>
+</section>
+
 <section class="section" id="inclus" aria-labelledby="inclus-titre">
   <div class="container">
     <div class="sec-head reveal">
@@ -429,6 +492,22 @@ p{margin:0;text-wrap:pretty}
       <li class="feat reveal"><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Hébergé et sécurisé</h3><p>Hébergement, cadenas HTTPS et maintenance compris dans l’abonnement.</p></li>
       <li class="feat reveal"><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h3>Modifications incluses</h3><p>Un prix change&nbsp;? Un nouveau plat&nbsp;? Un message, et c’est fait sous 24&nbsp;h ouvrées.</p></li>
     </ul>
+  </div>
+</section>
+
+<section class="section" id="nous" aria-labelledby="nous-titre">
+  <div class="container">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Pourquoi nous</span>
+      <h2 id="nous-titre">On ne fait que des sites de restaurants.</h2>
+      <p>Une agence web classique fait un site pour un garage, puis pour un cabinet, puis pour une boutique. Nous, on fait une seule chose&nbsp;: des sites qui font commander les clients d’un restaurant.</p>
+    </div>
+    <ol class="atouts">
+      <li class="atout fort reveal"><h3>Votre site, avant de signer</h3><p>On prépare une première version avec votre vraie carte, et on vous la montre au restaurant, sur téléphone. Vous décidez après l’avoir vue, pas sur une promesse.</p></li>
+      <li class="atout reveal"><h3>Fait pour la commande</h3><p>Menus, sauces, suppléments, viande au choix, heure de retrait&nbsp;: tout est déjà prévu. Vos clients commandent comme au comptoir, sans se tromper.</p></li>
+      <li class="atout reveal"><h3>Des prix affichés</h3><p>Pas de «&nbsp;prix sur devis&nbsp;». Vous savez dès maintenant ce que coûte votre site, à la création et chaque mois.</p></li>
+      <li class="atout reveal"><h3>Un seul interlocuteur, à Montereau</h3><p>Pas de standard, pas de ticket&nbsp;: vous avez le numéro direct de la personne qui fait votre site, et on passe vous voir au restaurant.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -512,6 +591,7 @@ p{margin:0;text-wrap:pretty}
     </div>
     <div class="faq-list">
       <details class="reveal"><summary>Combien de temps faut-il pour créer mon site&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Une fois vos contenus reçus (carte, photos, logo), votre site est prêt en 5 à 10 jours ouvrés pour les offres Essentiel et Restaurant Pro, et en 10 à 15 jours pour Premium, à cause de l’audit de référencement.</p></details>
+      <details class="reveal"><summary>Puis-je voir mon site avant de m’engager&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. On prépare une première version de votre site avec votre carte, et on vous la montre au restaurant, sur téléphone. Vous décidez ensuite, sans obligation.</p></details>
       <details class="reveal"><summary>Comment fonctionnent les commandes WhatsApp&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Le client compose sa commande sur votre site, puis appuie sur «&nbsp;Commander&nbsp;». WhatsApp s’ouvre avec un message déjà écrit (plats, total, heure, prénom), qu’il vous envoie. Vous confirmez en répondant. Zéro commission, aucune application à installer.</p></details>
       <details class="reveal"><summary>Est-ce que je peux garder Uber Eats ou Deliveroo&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. Votre site ne vous oblige à rien arrêter&nbsp;: il permet à vos clients, surtout les habitués, de commander directement chez vous, sans commission.</p></details>
       <details class="reveal"><summary>Puis-je modifier mon site après la mise en ligne&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. Les modifications (carte, prix, photos, horaires) sont incluses dans l’abonnement. Envoyez votre demande par WhatsApp ou par e-mail&nbsp;: c’est traité sous 24&nbsp;h ouvrées.</p></details>
@@ -585,7 +665,9 @@ p{margin:0;text-wrap:pretty}
       <div>
         <h2>Le site</h2>
         <ul>
+          <li><a href="#nous">Pourquoi nous</a></li>
           <li><a href="#methode">Comment ça marche</a></li>
+          <li><a href="#calcul">Calculer vos commissions</a></li>
           <li><a href="#inclus">Ce qui est inclus</a></li>
           <li><a href="#tarifs">Tarifs</a></li>
           <li><a href="#faq">Questions fréquentes</a></li>
