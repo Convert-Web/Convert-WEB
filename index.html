@@ -236,6 +236,25 @@ p{margin:0;text-wrap:pretty}
 .faq-list details[open] summary .ic{transform:rotate(45deg)}
 .faq-list details p{padding:0 2px 24px;color:var(--encre-3);max-width:44em}
 
+
+/* Photos : grandes, coins arrondis, un léger zoom arrière quand elles arrivent */
+.photo{margin:56px 0 0}
+.cadre{display:block;border-radius:28px;overflow:hidden;background:var(--gris-2)}
+.photo img{width:100%;height:auto}
+.photo figcaption{padding:14px 4px 0;color:var(--encre-3);font-size:.95rem;text-align:center}
+.client-grid{display:grid;gap:44px;align-items:center}
+.photo.portrait{margin:0;width:100%;max-width:520px;justify-self:center}
+.client-texte h2{font-size:clamp(2.2rem,5.6vw,3.5rem);line-height:1.06}
+.client-texte p{margin-top:18px;color:var(--encre-3);font-size:clamp(1.08rem,2.3vw,1.24rem);line-height:1.5}
+.client-liste{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
+.client-liste li{display:flex;align-items:center;gap:10px;font-weight:600}
+.client-liste .ic{color:var(--brand);width:20px;height:20px;stroke-width:2.6}
+@media (min-width:900px){.client-grid{grid-template-columns:1fr 1fr;gap:72px}}
+@media (prefers-reduced-motion:no-preference){
+  .js .photo.reveal img{scale:1.08;transition:scale 1.6s var(--ease-out)}
+  .js .photo.reveal.vu img{scale:1}
+}
+
 /* Contact */
 .contact-grid{display:grid;gap:40px;align-items:start}
 .contact-grid .sec-head{text-align:left;margin:0}
@@ -442,6 +461,7 @@ p{margin:0;text-wrap:pretty}
       <p>Et à la fin du mois, sur chaque commande passée par les applis, <strong>une part est partie ailleurs&nbsp;: souvent 15 à 30&nbsp;% du ticket.</strong> Même pour les clients qui viennent chez vous depuis des années.</p>
       <p>Vos habitués n’ont pas besoin d’une appli pour vous trouver. Ils ont juste besoin d’un lien vers <strong>votre</strong> carte.</p>
     </div>
+    <figure class="photo reveal"><span class="cadre"><img src="assets/img/amis-1000.webp" srcset="assets/img/amis-640.webp 640w, assets/img/amis-1000.webp 1000w, assets/img/amis-1400.webp 1400w" sizes="(min-width:1120px) 1080px, calc(100vw - 40px)" width="1400" height="788" loading="lazy" decoding="async" alt="Quatre amis discutent et rient autour de pizzas, dans un restaurant"></span></figure>
     <div class="vs">
       <div class="vs-card vs-non reveal">
         <h3>Sur les applis</h3>
@@ -463,6 +483,21 @@ p{margin:0;text-wrap:pretty}
       </div>
     </div>
     <p class="vs-note script reveal">Gardez les applis pour la livraison si vous voulez. Votre site, c’est pour vos habitués.</p>
+  </div>
+</section>
+
+<section class="section" id="client" aria-labelledby="client-titre">
+  <div class="container client-grid">
+    <figure class="photo portrait reveal"><span class="cadre"><img src="assets/img/telephone-1000.webp" srcset="assets/img/telephone-640.webp 640w, assets/img/telephone-1000.webp 1000w, assets/img/telephone-1300.webp 1300w" sizes="(min-width:900px) 520px, calc(100vw - 40px)" width="1300" height="1625" loading="lazy" decoding="async" alt="Une personne choisit des tacos, des frites et des boissons sur le site d’un restaurant, depuis son téléphone"></span></figure>
+    <div class="client-texte reveal">
+      <h2 id="client-titre">Pour vos clients, quelques secondes suffisent.</h2>
+      <p>Ils ouvrent votre carte sur leur téléphone, choisissent, puis appuient sur «&nbsp;Commander&nbsp;». La commande part toute prête sur votre WhatsApp.</p>
+      <ul class="client-liste">
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pas d’appli à télécharger</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pas de compte à créer</li>
+        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pas de frais en plus pour eux</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -491,6 +526,7 @@ p{margin:0;text-wrap:pretty}
       <h2 id="nous-titre">On ne fait que des restos.</h2>
       <p>Une agence web classique fait un site pour un garage, puis pour un cabinet, puis pour une boutique. Nous, on fait une seule chose&nbsp;: des sites qui font commander les clients d’un restaurant.</p>
     </div>
+    <figure class="photo reveal"><span class="cadre"><img src="assets/img/gerante-1000.webp" srcset="assets/img/gerante-640.webp 640w, assets/img/gerante-1000.webp 1000w, assets/img/gerante-1400.webp 1400w" sizes="(min-width:1120px) 1080px, calc(100vw - 40px)" width="1400" height="788" loading="lazy" decoding="async" alt="Une gérante sourit, bras croisés, devant le comptoir de son restaurant"></span><figcaption>Pour les gérants qui n’ont pas une minute à perdre.</figcaption></figure>
     <ol class="atouts">
       <li class="atout reveal"><h3>Votre site, avant de signer</h3><p>On prépare une première version avec votre vraie carte, et on vous la montre au restaurant, sur téléphone. Vous décidez après l’avoir vue, pas sur une promesse.</p></li>
       <li class="atout reveal"><h3>Fait pour la commande</h3><p>Menus, sauces, suppléments, viande au choix, heure de retrait&nbsp;: tout est déjà prévu. Vos clients commandent comme au comptoir, sans se tromper.</p></li>
@@ -677,7 +713,7 @@ p{margin:0;text-wrap:pretty}
         </ul>
       </div>
     </div>
-    <div class="foot-bottom"><span>© <span data-annee>2026</span> ConvertWEB</span><span>Ce site n’utilise aucun cookie.</span></div>
+    <div class="foot-bottom"><span>© <span data-annee>2026</span> ConvertWEB</span><span>Photos&nbsp;: Unsplash. Ce site n’utilise aucun cookie.</span></div>
   </div>
   <a class="fab" href="https://wa.me/33763676191?text=Bonjour%20ConvertWEB%2C%20je%20souhaite%20un%20devis%20pour%20mon%20restaurant." target="_blank" rel="noopener" aria-label="Écrire à ConvertWEB sur WhatsApp"><svg class="ic-fill" aria-hidden="true"><use href="#i-wa"/></svg><span>WhatsApp</span></a>
 </footer>
