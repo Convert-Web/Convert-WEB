@@ -98,7 +98,7 @@ p{margin:0;text-wrap:pretty}
 .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-weight:780;font-size:1.2rem;letter-spacing:-.025em;color:var(--ink)}
 .brand svg{width:32px;height:32px}
 .nav-links{display:none;margin:0 0 0 auto;padding:0;list-style:none;gap:2px}
-.nav-links a{display:block;padding:8px 13px;border-radius:999px;text-decoration:none;color:var(--ink-2);font-weight:560;font-size:.96rem}
+.nav-links a{display:block;white-space:nowrap;padding:8px 13px;border-radius:999px;text-decoration:none;color:var(--ink-2);font-weight:560;font-size:.96rem}
 .nav-links a:hover{background:rgba(14,17,22,.06);color:var(--ink)}
 .nav-cta{margin-left:auto}
 .menu-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:1px solid var(--line-2);background:#fff;padding:0}
@@ -107,8 +107,12 @@ p{margin:0;text-wrap:pretty}
 .mobile-menu a:not(.btn){display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:650;font-size:1.05rem}
 .mobile-menu a .ic{color:var(--ink-3)}
 .mobile-menu .btn{margin-top:16px;width:100%}
+.nav-tel{display:none;align-items:center;gap:7px;min-height:44px;padding:0 6px;margin-left:8px;font-weight:650;color:var(--ink);text-decoration:none;white-space:nowrap}
+.nav-tel .ic{width:17px;height:17px;color:var(--brand)}
+.nav-tel:hover{text-decoration:underline}
 .cta-court{display:none}
 @media (max-width:379px){.cta-long{display:none}.cta-court{display:inline}}
+@media (min-width:1240px){.nav-tel{display:inline-flex}}
 @media (min-width:960px){.nav-links{display:flex}.nav-cta{margin-left:10px}.menu-btn,.mobile-menu{display:none!important}}
 
 /* Héros : une seule idée, dite simplement */
@@ -128,6 +132,7 @@ p{margin:0;text-wrap:pretty}
 .hero-alt .ic-wa{color:#1DA851;width:1.15em;height:1.15em}
 @media (max-width:479px){.hero-alt{justify-content:center}}
 @media (max-width:479px){.hero-ctas .btn{flex:1 1 100%}}
+.prix-ligne{margin-top:40px;padding-top:20px;border-top:1px solid var(--line-2);color:var(--ink-2);font-size:1rem;max-width:40em}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;margin:48px 0 0;padding:24px 0 0;list-style:none;border-top:1px solid var(--line-2)}
 .stats b{display:block;font-family:var(--display);font-size:clamp(1.6rem,4.4vw,2.2rem);font-weight:800;letter-spacing:-.035em;line-height:1}
 .stats span{display:block;margin-top:8px;color:var(--ink-3);font-size:.92rem;line-height:1.35}
@@ -139,8 +144,7 @@ p{margin:0;text-wrap:pretty}
 .section.pt0{padding-top:0}
 .sec-head{max-width:760px}
 .sec-head.center{margin-inline:auto;text-align:center}
-.eyebrow{display:inline-block;font-weight:750;font-size:.8rem;letter-spacing:.09em;text-transform:uppercase;color:var(--brand-ink)}
-.sec-head h2{font-size:clamp(2rem,5.4vw,3.2rem);margin-top:12px}
+.sec-head h2{font-size:clamp(2rem,5.4vw,3.2rem)}
 .sec-head p{margin-top:16px;color:var(--ink-2);font-size:clamp(1.04rem,2.2vw,1.16rem)}
 
 /* Pourquoi */
@@ -157,7 +161,7 @@ p{margin:0;text-wrap:pretty}
 .vs-oui li{color:var(--ink)}
 .vs-oui .puce{background:#DCFCE7;color:var(--ok)}
 .vs-oui strong{font-weight:700}
-.vs-note{margin:24px auto 0;max-width:40em;text-align:center;color:var(--ink-3)}
+.vs-note{margin:24px 0 0;max-width:40em;color:var(--ink-3)}
 @media (min-width:860px){.vs{grid-template-columns:1fr 1fr;gap:20px}.vs-card{padding:32px 30px 34px}}
 
 /* Inclus */
@@ -170,6 +174,13 @@ p{margin:0;text-wrap:pretty}
 .tag{position:absolute;top:20px;right:16px;font-size:.72rem;font-weight:750;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:3px 9px}
 @media (min-width:640px){.feat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:1024px){.feat-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
+
+.inclus-liste{list-style:none;margin:36px 0 0;padding:0;display:grid;gap:0 48px;border-top:1px solid var(--line-2)}
+.inclus-liste li{padding:18px 0 20px;border-bottom:1px solid var(--line)}
+.inclus-liste h3{font-size:1.12rem;letter-spacing:-.015em;display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.inclus-liste p{margin-top:4px;color:var(--ink-3);font-size:.97rem;line-height:1.5;max-width:34em}
+.tag-pro{font-family:var(--body);font-size:.74rem;font-weight:700;letter-spacing:0;color:var(--brand-ink);background:var(--brand-soft);border-radius:999px;padding:2px 9px}
+@media (min-width:760px){.inclus-liste{grid-template-columns:1fr 1fr}}
 
 /* Méthode */
 .methode{background:#FFFFFF;border-block:1px solid var(--line)}
@@ -197,11 +208,11 @@ p{margin:0;text-wrap:pretty}
 .plan li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;align-items:start;line-height:1.45;font-size:.98rem}
 .plan li .ic{color:var(--ok);width:20px;height:20px;margin-top:1px;stroke-width:2.6}
 .plan .btn{margin-top:auto;width:100%}
-.fine{margin:24px auto 0;max-width:46em;text-align:center;color:var(--ink-3);font-size:.93rem}
+.fine{margin:24px 0 0;max-width:46em;color:var(--ink-3);font-size:.93rem}
 @media (min-width:960px){.plans{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.plan{padding:34px 28px 28px}.plan.pro{transform:translateY(-12px)}.plan-desc{min-height:3em}}
 
 /* FAQ */
-.faq-list{max-width:820px;margin:40px auto 0;display:grid;gap:10px}
+.faq-list{max-width:820px;margin:40px 0 0;display:grid;gap:10px}
 .faq-list details{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:0 20px;transition:box-shadow .2s ease}
 .faq-list details[open]{box-shadow:var(--sh-2)}
 .faq-list summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:19px 0;font-weight:700;font-size:1.04rem;line-height:1.35;cursor:pointer}
@@ -333,7 +344,7 @@ p{margin:0;text-wrap:pretty}
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
-  <symbol id="logo" viewBox="0 0 48 48"><defs><linearGradient id="logo-g" x1="6" y1="2" x2="44" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0566FD"/><stop offset=".5" stop-color="#2F5CFE"/><stop offset="1" stop-color="#8641FC"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logo-g)"/><path d="M24 15l7.79 4.5v9L24 33l-7.79-4.5v-9z" fill="none" stroke="#F5F8FD" stroke-width="4.6" stroke-linejoin="round"/></symbol>
+  <symbol id="logo" viewBox="0 0 48 48"><rect width="48" height="48" rx="13" fill="#1F5EFF"/><path d="M24 15l7.79 4.5v9L24 33l-7.79-4.5v-9z" fill="none" stroke="#F5F8FD" stroke-width="4.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
   <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
@@ -365,6 +376,7 @@ p{margin:0;text-wrap:pretty}
       <li><a href="#tarifs">Tarifs</a></li>
       <li><a href="#faq">FAQ</a></li>
     </ul>
+    <a class="nav-tel" href="tel:+33763676191"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>07 63 67 61 91</a>
     <a class="btn btn-primary btn-sm nav-cta" href="#contact"><span class="cta-long">Devis gratuit</span><span class="cta-court">Devis</span></a>
     <button class="menu-btn" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="mobile-menu" id="menu-mobile" aria-label="Menu" hidden>
@@ -390,20 +402,14 @@ p{margin:0;text-wrap:pretty}
     <p class="hero-vue"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vous voyez votre site avant de signer.</p>
     <p class="hero-alt">Vous préférez écrire&nbsp;? <a href="https://wa.me/33763676191?text=Bonjour%20ConvertWEB%2C%20je%20souhaite%20un%20devis%20pour%20mon%20restaurant." target="_blank" rel="noopener"><svg class="ic ic-fill ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Écrivez-nous sur WhatsApp</a></p>
 
-    <ul class="stats">
-      <li><b>0&nbsp;%</b><span>de commission sur vos commandes</span></li>
-      <li><b>5 à 10&nbsp;j</b><span>pour mettre votre site en ligne</span></li>
-      <li><b>24&nbsp;h</b><span>pour vos modifications (jours ouvrés)</span></li>
-      <li><b>195&nbsp;€</b><span>pour démarrer, puis dès 19&nbsp;€/mois, sans engagement</span></li>
-    </ul>
+    <p class="prix-ligne">Dès 195&nbsp;€ à la création, puis 19&nbsp;€ par mois. Sans engagement, et sans commission sur vos commandes.</p>
   </div>
 </section>
 
 <section class="section" id="pourquoi" aria-labelledby="pourquoi-titre">
   <div class="container">
-    <div class="sec-head center reveal">
-      <span class="eyebrow">Pourquoi un site à vous</span>
-      <h2 id="pourquoi-titre">Vos clients fidèles ne devraient pas vous coûter une commission.</h2>
+    <div class="sec-head reveal">
+      <h2 id="pourquoi-titre">Pourquoi avoir votre propre site&nbsp;?</h2>
       <p>Sur les applis de livraison, chaque commande vous coûte souvent 15 à 30&nbsp;% du ticket. Avec votre propre site, vos habitués commandent directement chez vous, et la vente reste entièrement à vous.</p>
     </div>
     <div class="vs">
@@ -433,19 +439,18 @@ p{margin:0;text-wrap:pretty}
 <section class="section" id="inclus" aria-labelledby="inclus-titre">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="eyebrow">Ce qui est inclus</span>
-      <h2 id="inclus-titre">Tout est compris. Vous, vous cuisinez.</h2>
-      <p>Un site complet, rapide et toujours à jour, sans que vous ayez à toucher un ordinateur.</p>
+      <h2 id="inclus-titre">Ce qui est compris</h2>
+      <p>Tout ça est dans le prix. Vous n’avez rien à installer ni à gérer.</p>
     </div>
-    <ul class="feat-grid">
-      <li class="feat reveal"><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg></span><h3>Votre carte en ligne</h3><p>Vos plats avec photos, prix et options&nbsp;: sauces, suppléments, menus.</p></li>
-      <li class="feat reveal"><span class="tag">Restaurant Pro</span><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span><h3>Commande sur WhatsApp</h3><p>Panier, total et heure de retrait&nbsp;: la commande arrive complète sur votre téléphone.</p></li>
-      <li class="feat reveal"><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg></span><h3>Ouvert ou fermé, en direct</h3><p>Vos horaires s’affichent, et le site indique s’il est ouvert en ce moment.</p></li>
-      <li class="feat reveal"><span class="tag">Restaurant Pro</span><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg></span><h3>Plan et avis Google</h3><p>Votre adresse sur Google Maps et vos avis Google mis en avant.</p></li>
-      <li class="feat reveal"><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg></span><h3>Bien vu sur Google</h3><p>Titres, descriptions et données structurées pour ressortir dans les recherches près de chez vous.</p></li>
-      <li class="feat reveal"><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-bolt"/></svg></span><h3>Rapide sur téléphone</h3><p>Un site léger, pensé d’abord pour le mobile, qui s’ouvre vite même avec une connexion moyenne.</p></li>
-      <li class="feat reveal"><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Hébergé et sécurisé</h3><p>Hébergement, cadenas HTTPS et maintenance compris dans l’abonnement.</p></li>
-      <li class="feat reveal"><span class="feat-ic"><svg class="ic" aria-hidden="true"><use href="#i-edit"/></svg></span><h3>Modifications incluses</h3><p>Un prix change&nbsp;? Un nouveau plat&nbsp;? Un message, et c’est fait sous 24&nbsp;h ouvrées.</p></li>
+    <ul class="inclus-liste reveal">
+      <li><h3>Votre carte en ligne</h3><p>Vos plats avec photos, prix et options&nbsp;: sauces, suppléments, menus.</p></li>
+      <li><h3>Commande sur WhatsApp <span class="tag-pro">Restaurant Pro</span></h3><p>Panier, total et heure de retrait&nbsp;: la commande arrive complète sur votre téléphone.</p></li>
+      <li><h3>Ouvert ou fermé, en direct</h3><p>Vos horaires s’affichent, et le site indique s’il est ouvert en ce moment.</p></li>
+      <li><h3>Plan et avis Google <span class="tag-pro">Restaurant Pro</span></h3><p>Votre adresse sur Google Maps et vos avis Google mis en avant.</p></li>
+      <li><h3>Bien vu sur Google</h3><p>Titres, descriptions et données structurées pour ressortir dans les recherches près de chez vous.</p></li>
+      <li><h3>Rapide sur téléphone</h3><p>Un site léger, pensé d’abord pour le mobile, qui s’ouvre vite même avec une connexion moyenne.</p></li>
+      <li><h3>Hébergé et sécurisé</h3><p>Hébergement, cadenas HTTPS et maintenance compris dans l’abonnement.</p></li>
+      <li><h3>Modifications incluses</h3><p>Un prix change&nbsp;? Un nouveau plat&nbsp;? Un message, et c’est fait sous 24&nbsp;h ouvrées.</p></li>
     </ul>
   </div>
 </section>
@@ -453,7 +458,6 @@ p{margin:0;text-wrap:pretty}
 <section class="section" id="nous" aria-labelledby="nous-titre">
   <div class="container">
     <div class="sec-head reveal">
-      <span class="eyebrow">Pourquoi nous</span>
       <h2 id="nous-titre">On ne fait que des sites de restaurants.</h2>
       <p>Une agence web classique fait un site pour un garage, puis pour un cabinet, puis pour une boutique. Nous, on fait une seule chose&nbsp;: des sites qui font commander les clients d’un restaurant.</p>
     </div>
@@ -468,9 +472,8 @@ p{margin:0;text-wrap:pretty}
 
 <section class="section methode" id="methode" aria-labelledby="methode-titre">
   <div class="container">
-    <div class="sec-head center reveal">
-      <span class="eyebrow">Comment on travaille</span>
-      <h2 id="methode-titre">En ligne en 3&nbsp;étapes.</h2>
+    <div class="sec-head reveal">
+      <h2 id="methode-titre">Comment ça se passe</h2>
     </div>
     <ol class="steps">
       <li class="step reveal"><span class="step-n">01</span><h3>On fait connaissance</h3><p>Par téléphone, sur WhatsApp ou directement au restaurant. On regarde ensemble ce dont vous avez besoin.</p><span class="step-meta"><svg class="ic" aria-hidden="true"><use href="#i-clock"/></svg>15 minutes</span></li>
@@ -482,9 +485,8 @@ p{margin:0;text-wrap:pretty}
 
 <section class="section" id="tarifs" aria-labelledby="tarifs-titre">
   <div class="container">
-    <div class="sec-head center reveal">
-      <span class="eyebrow">Tarifs</span>
-      <h2 id="tarifs-titre">Des prix clairs, sans engagement.</h2>
+    <div class="sec-head reveal">
+      <h2 id="tarifs-titre">Tarifs</h2>
       <p>Un prix pour la création, puis un abonnement mensuel qui couvre l’hébergement, la maintenance et vos modifications.</p>
     </div>
     <div class="plans">
@@ -540,9 +542,8 @@ p{margin:0;text-wrap:pretty}
 
 <section class="section pt0" id="faq" aria-labelledby="faq-titre">
   <div class="container">
-    <div class="sec-head center reveal">
-      <span class="eyebrow">Questions fréquentes</span>
-      <h2 id="faq-titre">Vos questions, nos réponses.</h2>
+    <div class="sec-head reveal">
+      <h2 id="faq-titre">Questions fréquentes</h2>
     </div>
     <div class="faq-list">
       <details class="reveal"><summary>Combien de temps faut-il pour créer mon site&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Une fois vos contenus reçus (carte, photos, logo), votre site est prêt en 5 à 10 jours ouvrés pour les offres Essentiel et Restaurant Pro, et en 10 à 15 jours pour Premium, à cause de l’audit de référencement.</p></details>
@@ -562,8 +563,7 @@ p{margin:0;text-wrap:pretty}
   <div class="container contact-grid">
     <div class="reveal">
       <div class="sec-head">
-        <span class="eyebrow">Contact</span>
-        <h2 id="contact-titre">Parlons de votre restaurant.</h2>
+        <h2 id="contact-titre">Contact</h2>
         <p>Devis gratuit, réponse sous 24&nbsp;h. Le plus rapide&nbsp;: un message WhatsApp.</p>
       </div>
       <div class="direct">
