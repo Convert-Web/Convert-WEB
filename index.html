@@ -142,6 +142,16 @@ p{margin:0;text-wrap:pretty}
 .ticket-photo img{width:100%;height:auto}
 .ticket-legende{margin-top:16px;text-align:center;color:var(--encre-3);font-size:.88rem}
 
+/* Gras : ce qui compte dans la phrase. Surligneur : seulement les quelques idées à retenir */
+main strong{font-weight:650;color:var(--encre)}
+.noir strong{color:#fff}
+mark.surligne{color:var(--encre);background:linear-gradient(100deg,rgba(255,226,74,0) .2em,rgba(255,226,74,.78) .5em,rgba(255,221,60,.72) 92%,rgba(255,226,74,0)) 0 82%/100% 62% no-repeat;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .12em;margin:0 -.12em;border-radius:.3em .5em .4em .6em}
+@media (prefers-reduced-motion:no-preference){
+  .js mark.surligne{background-size:0 62%;transition:background-size 1s .25s cubic-bezier(.3,.7,.2,1)}
+  .js mark.surligne.vu{background-size:100% 62%}
+}
+@media (forced-colors:active){mark.surligne{forced-color-adjust:none;background:Mark;color:MarkText}}
+
 /* Sections */
 .section{padding:clamp(88px,12vw,140px) 0}
 .sec-head{max-width:760px;margin-inline:auto;text-align:center}
@@ -345,7 +355,7 @@ p{margin:0;text-wrap:pretty}
 @keyframes elan{30%{transform:translateX(-3px)}to{transform:translateX(4px)}}
 @media print{.site-header,.fab{display:none}.js .reveal{opacity:1!important;translate:none!important}}
 </style>
-<script src="assets/app.js" defer></script>
+<script src="assets/app.js?v=20261216s" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -402,7 +412,7 @@ p{margin:0;text-wrap:pretty}
       <p class="avant script">Sites pour les restos de Montereau-Fault-Yonne et du coin</p>
       <h1 id="titre"><span class="ligne">Vos clients</span> <span class="ligne">commandent</span> <span class="ligne rouge">chez vous.</span></h1>
       <p class="pas-appli script">Pas sur une appli.</p>
-      <p class="lead">On crée le site de votre restaurant. Vos clients choisissent sur votre carte, et la commande arrive toute prête sur votre WhatsApp. <strong>Pas de commission&nbsp;: ce que vous cuisinez, vous l’encaissez.</strong></p>
+      <p class="lead">On crée le site de votre restaurant. Vos clients choisissent sur votre carte, et la commande arrive toute prête sur votre WhatsApp. <strong><mark class="surligne">Pas de commission&nbsp;: ce que vous cuisinez, vous l’encaissez.</mark></strong></p>
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#contact">Demander mon devis gratuit<svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
@@ -425,8 +435,8 @@ p{margin:0;text-wrap:pretty}
     </div>
     <div class="recit reveal">
       <p>La plaque est pleine, la friteuse sonne, trois livreurs attendent au comptoir. Vous envoyez sans vous arrêter, depuis l’ouverture.</p>
-      <p>Et à la fin du mois, sur chaque commande passée par les applis, <strong>une part est partie ailleurs&nbsp;: souvent 15 à 30&nbsp;% du ticket.</strong> Même pour les clients qui viennent chez vous depuis des années.</p>
-      <p>Vos habitués n’ont pas besoin d’une appli pour vous trouver. Ils ont juste besoin d’un lien vers <strong>votre</strong> carte.</p>
+      <p>Et à la fin du mois, sur chaque commande passée par les applis, <strong>une part est partie ailleurs&nbsp;: <mark class="surligne">souvent 15 à 30&nbsp;% du ticket.</mark></strong> Même pour les clients qui viennent chez vous depuis des années.</p>
+      <p>Vos habitués n’ont pas besoin d’une appli pour vous trouver. Ils ont juste besoin <mark class="surligne">d’un lien vers <strong>votre</strong> carte.</mark></p>
     </div>
     <figure class="photo reveal"><span class="cadre"><img src="assets/img/amis-1000.webp" srcset="assets/img/amis-640.webp 640w, assets/img/amis-1000.webp 1000w, assets/img/amis-1400.webp 1400w" sizes="(min-width:1120px) 1080px, calc(100vw - 40px)" width="1400" height="788" loading="lazy" decoding="async" alt="Quatre amis discutent et rient autour de pizzas, dans un restaurant"></span></figure>
     <div class="vs">
@@ -449,7 +459,7 @@ p{margin:0;text-wrap:pretty}
         </ul>
       </div>
     </div>
-    <p class="vs-note script reveal">Gardez les applis pour la livraison si vous voulez. Votre site, c’est pour vos habitués.</p>
+    <p class="vs-note script reveal">Gardez les applis pour la livraison si vous voulez. <strong>Votre site, c’est pour vos habitués.</strong></p>
   </div>
 </section>
 
@@ -458,7 +468,7 @@ p{margin:0;text-wrap:pretty}
     <figure class="photo portrait reveal"><span class="cadre"><img src="assets/img/telephone-1000.webp" srcset="assets/img/telephone-640.webp 640w, assets/img/telephone-1000.webp 1000w, assets/img/telephone-1300.webp 1300w" sizes="(min-width:900px) 520px, calc(100vw - 40px)" width="1300" height="1625" loading="lazy" decoding="async" alt="Une personne choisit des tacos, des frites et des boissons sur le site d’un restaurant, depuis son téléphone"></span></figure>
     <div class="client-texte reveal">
       <h2 id="client-titre">Pour vos clients, quelques secondes suffisent.</h2>
-      <p>Ils ouvrent votre carte sur leur téléphone, choisissent, puis appuient sur «&nbsp;Commander&nbsp;». La commande part toute prête sur votre WhatsApp.</p>
+      <p>Ils ouvrent votre carte sur leur téléphone, choisissent, puis appuient sur «&nbsp;Commander&nbsp;». <strong>La commande part toute prête sur votre WhatsApp.</strong></p>
       <ul class="client-liste">
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pas d’appli à télécharger</li>
         <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pas de compte à créer</li>
@@ -482,7 +492,7 @@ p{margin:0;text-wrap:pretty}
       <li><div class="plat"><h3>Bien vu sur Google</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Titres, descriptions et données structurées pour ressortir dans les recherches près de chez vous.</p></li>
       <li><div class="plat"><h3>Rapide sur téléphone</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Un site léger, pensé d’abord pour le mobile, qui s’ouvre vite même avec une connexion moyenne.</p></li>
       <li><div class="plat"><h3>Hébergé et sécurisé</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Hébergement, cadenas HTTPS et maintenance compris dans l’abonnement.</p></li>
-      <li><div class="plat"><h3>Modifications</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Un prix change&nbsp;? Un nouveau plat&nbsp;? Un message, et c’est fait sous 24&nbsp;h ouvrées.</p></li>
+      <li><div class="plat"><h3>Modifications</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Un prix change&nbsp;? Un nouveau plat&nbsp;? Un message, et <strong>c’est fait sous 24&nbsp;h ouvrées.</strong></p></li>
     </ul>
   </div>
 </section>
@@ -491,14 +501,14 @@ p{margin:0;text-wrap:pretty}
   <div class="container">
     <div class="sec-head reveal">
       <h2 id="nous-titre">On ne fait que des restos.</h2>
-      <p>Une agence web classique fait un site pour un garage, puis pour un cabinet, puis pour une boutique. Nous, on fait une seule chose&nbsp;: des sites qui font commander les clients d’un restaurant.</p>
+      <p>Une agence web classique fait un site pour un garage, puis pour un cabinet, puis pour une boutique. Nous, on fait une seule chose&nbsp;: <strong>des sites qui font commander les clients d’un restaurant.</strong></p>
     </div>
     <figure class="photo reveal"><span class="cadre"><img src="assets/img/gerante-1000.webp" srcset="assets/img/gerante-640.webp 640w, assets/img/gerante-1000.webp 1000w, assets/img/gerante-1400.webp 1400w" sizes="(min-width:1120px) 1080px, calc(100vw - 40px)" width="1400" height="788" loading="lazy" decoding="async" alt="Une gérante sourit, bras croisés, devant le comptoir de son restaurant"></span><figcaption>Pour les gérants qui n’ont pas une minute à perdre.</figcaption></figure>
     <ol class="atouts">
-      <li class="atout reveal"><h3>Votre site, avant de signer</h3><p>On prépare une première version avec votre vraie carte, et on vous la montre au restaurant, sur téléphone. Vous décidez après l’avoir vue, pas sur une promesse.</p></li>
-      <li class="atout reveal"><h3>Fait pour la commande</h3><p>Menus, sauces, suppléments, viande au choix, heure de retrait&nbsp;: tout est déjà prévu. Vos clients commandent comme au comptoir, sans se tromper.</p></li>
-      <li class="atout reveal"><h3>Des prix affichés</h3><p>Pas de «&nbsp;prix sur devis&nbsp;». Vous savez dès maintenant ce que coûte votre site, à la création et chaque mois.</p></li>
-      <li class="atout reveal"><h3>Un seul interlocuteur, à Montereau</h3><p>Pas de standard, pas de ticket&nbsp;: vous avez le numéro direct de la personne qui fait votre site, et on passe vous voir au restaurant.</p></li>
+      <li class="atout reveal"><h3>Votre site, avant de signer</h3><p>On prépare une première version avec votre vraie carte, et on vous la montre au restaurant, sur téléphone. <mark class="surligne"><strong>Vous décidez après l’avoir vue,</strong> pas sur une promesse.</mark></p></li>
+      <li class="atout reveal"><h3>Fait pour la commande</h3><p>Menus, sauces, suppléments, viande au choix, heure de retrait&nbsp;: tout est déjà prévu. <strong>Vos clients commandent comme au comptoir, sans se tromper.</strong></p></li>
+      <li class="atout reveal"><h3>Des prix affichés</h3><p>Pas de «&nbsp;prix sur devis&nbsp;». <strong>Vous savez dès maintenant ce que coûte votre site</strong>, à la création et chaque mois.</p></li>
+      <li class="atout reveal"><h3>Un seul interlocuteur, à Montereau</h3><p>Pas de standard, pas de ticket&nbsp;: vous avez <strong>le numéro direct de la personne qui fait votre site</strong>, et on passe vous voir au restaurant.</p></li>
     </ol>
     <p class="signature script reveal">ConvertWEB, Montereau-Fault-Yonne (77)</p>
   </div>
@@ -511,7 +521,7 @@ p{margin:0;text-wrap:pretty}
     </div>
     <ol class="steps">
       <li class="step reveal"><span class="step-n" aria-hidden="true">1</span><h3>On fait connaissance</h3><p>Par téléphone, sur WhatsApp ou directement au restaurant. On regarde ensemble ce dont vous avez besoin.</p><span class="step-meta">15 minutes</span></li>
-      <li class="step reveal"><span class="step-n" aria-hidden="true">2</span><h3>On crée votre site</h3><p>Envoyez-nous votre carte et quelques photos. On s’occupe de tout le reste, textes compris.</p><span class="step-meta">5 à 10 jours ouvrés</span></li>
+      <li class="step reveal"><span class="step-n" aria-hidden="true">2</span><h3>On crée votre site</h3><p>Envoyez-nous votre carte et quelques photos. <strong>On s’occupe de tout le reste, textes compris.</strong></p><span class="step-meta">5 à 10 jours ouvrés</span></li>
       <li class="step reveal"><span class="step-n" aria-hidden="true">3</span><h3>Vous recevez vos commandes</h3><p>Vous validez, on met en ligne. Ensuite, on gère l’hébergement, la sécurité et vos changements.</p><span class="step-meta">suivi inclus</span></li>
     </ol>
   </div>
@@ -521,7 +531,7 @@ p{margin:0;text-wrap:pretty}
   <div class="container">
     <div class="sec-head reveal">
       <h2 id="tarifs-titre">Les formules</h2>
-      <p>Un prix pour la création, puis un abonnement mensuel qui couvre l’hébergement, la maintenance et vos modifications. Sans engagement.</p>
+      <p>Un prix pour la création, puis un abonnement mensuel qui couvre l’hébergement, la maintenance et vos modifications. <strong>Sans engagement.</strong></p>
     </div>
     <div class="plans">
       <article class="plan reveal" aria-labelledby="p1">
@@ -583,12 +593,12 @@ p{margin:0;text-wrap:pretty}
     <div class="faq-list">
       <details class="reveal"><summary>Combien de temps faut-il pour créer mon site&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Une fois vos contenus reçus (carte, photos, logo), votre site est prêt en 5 à 10 jours ouvrés pour les offres Essentiel et Restaurant Pro, et en 10 à 15 jours pour Premium, à cause de l’audit de référencement.</p></details>
       <details class="reveal"><summary>Puis-je voir mon site avant de m’engager&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. On prépare une première version de votre site avec votre carte, et on vous la montre au restaurant, sur téléphone. Vous décidez ensuite, sans obligation.</p></details>
-      <details class="reveal"><summary>Comment fonctionnent les commandes WhatsApp&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Le client compose sa commande sur votre site, puis appuie sur «&nbsp;Commander&nbsp;». WhatsApp s’ouvre avec un message déjà écrit (plats, total, heure, prénom), qu’il vous envoie. Vous confirmez en répondant. Zéro commission, aucune application à installer.</p></details>
-      <details class="reveal"><summary>Est-ce que je peux garder Uber Eats ou Deliveroo&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. Votre site ne vous oblige à rien arrêter&nbsp;: il permet à vos clients, surtout les habitués, de commander directement chez vous, sans commission.</p></details>
+      <details class="reveal"><summary>Comment fonctionnent les commandes WhatsApp&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Le client compose sa commande sur votre site, puis appuie sur «&nbsp;Commander&nbsp;». WhatsApp s’ouvre avec un message déjà écrit (plats, total, heure, prénom), qu’il vous envoie. Vous confirmez en répondant. <strong>Zéro commission, aucune application à installer.</strong></p></details>
+      <details class="reveal"><summary>Est-ce que je peux garder Uber Eats ou Deliveroo&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. <strong>Votre site ne vous oblige à rien arrêter</strong>&nbsp;: il permet à vos clients, surtout les habitués, de commander directement chez vous, sans commission.</p></details>
       <details class="reveal"><summary>Puis-je modifier mon site après la mise en ligne&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. Les modifications (carte, prix, photos, horaires) sont incluses dans l’abonnement. Envoyez votre demande par WhatsApp ou par e-mail&nbsp;: c’est traité sous 24&nbsp;h ouvrées.</p></details>
-      <details class="reveal"><summary>Je ne suis pas à l’aise avec l’informatique. C’est un problème&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Pas du tout. Vous n’avez rien à installer ni à gérer. Pour un changement, vous nous envoyez un message, et on s’occupe du reste.</p></details>
+      <details class="reveal"><summary>Je ne suis pas à l’aise avec l’informatique. C’est un problème&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Pas du tout. <strong>Vous n’avez rien à installer ni à gérer.</strong> Pour un changement, vous nous envoyez un message, et on s’occupe du reste.</p></details>
       <details class="reveal"><summary>Le référencement sur Google est-il inclus&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui, dès l’offre Essentiel&nbsp;: titres et descriptions optimisés, et données structurées pour que Google comprenne votre restaurant. L’offre Restaurant Pro ajoute un référencement local avancé, et Premium un audit complet.</p></details>
-      <details class="reveal"><summary>Y a-t-il un engagement de durée&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Non. Vous pouvez arrêter à tout moment, avec 30&nbsp;jours de préavis et sans pénalité. Tant que l’abonnement est actif, on gère l’hébergement, la maintenance et la sécurité. Si vous arrêtez, le site est retiré de l’hébergement&nbsp;; vos contenus (textes, photos, logo) et votre nom de domaine restent à vous.</p></details>
+      <details class="reveal"><summary>Y a-t-il un engagement de durée&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Non. <strong>Vous pouvez arrêter à tout moment</strong>, avec 30&nbsp;jours de préavis et sans pénalité. Tant que l’abonnement est actif, on gère l’hébergement, la maintenance et la sécurité. Si vous arrêtez, le site est retiré de l’hébergement&nbsp;; vos contenus (textes, photos, logo) et votre nom de domaine restent à vous.</p></details>
       <details class="reveal"><summary>Qui est propriétaire du site et de son contenu&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Vos contenus (textes, photos, logo), vos données et votre nom de domaine (si vous l’avez déposé) vous appartiennent, à vie. Le code du site reste notre propriété&nbsp;: c’est ce qui nous permet d’inclure l’hébergement, la maintenance et les mises à jour dans l’abonnement, sans frais cachés. Vous voulez racheter le code pour devenir pleinement propriétaire&nbsp;? C’est possible avec une offre de cession, sur devis.</p></details>
     </div>
   </div>
