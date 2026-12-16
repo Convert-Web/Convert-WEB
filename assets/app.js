@@ -100,6 +100,18 @@
     blocs.forEach(el => { if (!el.classList.contains('vu')) io.observe(el); });
   }
 
+  /* Surligneur : le trait se pose quand la phrase arrive à l'écran */
+  const surlignes = $$('mark.surligne');
+  if ('IntersectionObserver' in window && !reduit && surlignes.length) {
+    document.documentElement.classList.add('js');
+    const ios = new IntersectionObserver(entrees => {
+      entrees.filter(en => en.isIntersecting).forEach(en => { en.target.classList.add('vu'); ios.unobserve(en.target); });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.6 });
+    surlignes.forEach(el => ios.observe(el));
+  } else {
+    surlignes.forEach(el => el.classList.add('vu'));
+  }
+
   /* Bouton WhatsApp flottant : masqué en haut de page, sur le bloc contact et dans le pied de page (qui ont déjà leur lien WhatsApp) */
   const fab = $('.fab');
   const zones = $$('#top, #contact, .footer');
