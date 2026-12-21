@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Site internet pour restaurant à Montereau (77) · ConvertWEB</title>
-<meta name="description" content="Création de sites pour restaurants et fast-foods à Montereau (77) : votre carte, un panier, les commandes sur WhatsApp. Sans commission, dès 195 €.">
+<meta name="description" content="Création de sites pour restaurants et fast-foods à Montereau (77) : votre carte en ligne et les commandes sur WhatsApp, sans commission, dès 195 €.">
 <link rel="canonical" href="https://www.convertweb.fr/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FFFFFF">
@@ -30,7 +30,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Combien de temps faut-il pour créer mon site ?","acceptedAnswer":{"@type":"Answer","text":"Une fois vos contenus reçus (carte, photos, logo), votre site est prêt en 5 à 10 jours ouvrés pour les offres Essentiel et Restaurant Pro, et en 10 à 15 jours pour Premium, à cause de l’audit de référencement."}},
 {"@type":"Question","name":"Puis-je voir mon site avant de m’engager ?","acceptedAnswer":{"@type":"Answer","text":"Oui. On prépare une première version de votre site avec votre carte, et on vous la montre au restaurant, sur téléphone. Vous décidez ensuite, sans obligation."}},
-{"@type":"Question","name":"Comment fonctionnent les commandes WhatsApp ?","acceptedAnswer":{"@type":"Answer","text":"Le client compose sa commande sur votre site, puis appuie sur « Commander ». WhatsApp s’ouvre avec un message déjà écrit (plats, total, heure, prénom), qu’il vous envoie. Vous confirmez en répondant. Zéro commission, aucune application à installer."}},
+{"@type":"Question","name":"Comment fonctionnent les commandes WhatsApp ?","acceptedAnswer":{"@type":"Answer","text":"Le client compose sa commande sur votre site, puis appuie sur « Commander ». WhatsApp s’ouvre avec un message déjà écrit (plats, total, heure, prénom), qu’il vous envoie. Vous confirmez en répondant. Il n’y a aucune commission, et personne n’a d’application à installer."}},
 {"@type":"Question","name":"Est-ce que je peux garder Uber Eats ou Deliveroo ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Votre site ne vous oblige à rien arrêter : il permet à vos clients, surtout les habitués, de commander directement chez vous, sans commission."}},
 {"@type":"Question","name":"Puis-je modifier mon site après la mise en ligne ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les modifications (carte, prix, photos, horaires) sont incluses dans l’abonnement. Envoyez votre demande par WhatsApp ou par e-mail : c’est traité sous 24 h ouvrées."}},
 {"@type":"Question","name":"Je ne suis pas à l’aise avec l’informatique. C’est un problème ?","acceptedAnswer":{"@type":"Answer","text":"Pas du tout. Vous n’avez rien à installer ni à gérer. Pour un changement, vous nous envoyez un message, et on s’occupe du reste."}},
@@ -43,7 +43,6 @@
   --blanc:#fff;--gris:#F5F5F7;--gris-2:#E8E8ED;
   --encre:#1D1D1F;--encre-2:#424245;--encre-3:#6E6E73;--line:#D2D2D7;
   --brand:#1F5EFF;--brand-ink:#1849D8;--brand-soft:#EEF2FF;
-  --degrade:linear-gradient(135deg,#0566FD 0%,#2F5CFE 50%,#8641FC 100%);
   --wa:#25D366;--wa-ink:#06311A;--ok:#1E8E3E;
   --r:20px;--r-lg:28px;
   --sh-ticket:0 1px 2px rgba(0,0,0,.04),0 30px 60px -24px rgba(29,29,31,.28);
@@ -107,8 +106,7 @@ p{margin:0;text-wrap:pretty}
 .menu-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:0;background:transparent;padding:0;color:var(--encre)}
 .menu-btn .ic{width:22px;height:22px}
 .mobile-menu{position:absolute;left:-20px;right:-20px;top:100%;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--gris-2);padding:4px 20px 20px}
-.mobile-menu a:not(.btn){display:flex;align-items:center;justify-content:space-between;padding:15px 2px;border-bottom:1px solid var(--gris-2);text-decoration:none;font-weight:600;font-size:1.1rem}
-.mobile-menu a .ic{color:var(--encre-3)}
+.mobile-menu a:not(.btn){display:block;padding:15px 2px;border-bottom:1px solid var(--gris-2);text-decoration:none;font-weight:600;font-size:1.1rem}
 .mobile-menu .btn{margin-top:16px;width:100%}
 .cta-court{display:none}
 @media (max-width:379px){.cta-long{display:none}.cta-court{display:inline}}
@@ -119,16 +117,11 @@ p{margin:0;text-wrap:pretty}
 .hero{padding:64px 0 88px;text-align:center}
 .hero-grid{display:grid;gap:56px;justify-items:center}
 .hero-texte{display:flex;flex-direction:column;align-items:center}
-.avant{font-size:1.05rem;font-weight:600;color:var(--brand-ink)}
-.hero h1{margin-top:12px;font-size:clamp(2.6rem,8.6vw,5.4rem);line-height:1.02;letter-spacing:-.045em}
-.hero h1 .ligne{display:inline}
-.pas-appli{margin-top:6px;font-family:var(--display);font-weight:700;font-size:clamp(2.6rem,8.6vw,5.4rem);line-height:1.02;letter-spacing:-.045em;color:#86868B}
-.pas-appli svg{display:none}
+.hero h1{font-size:clamp(2.6rem,8.6vw,5.4rem);line-height:1.02;letter-spacing:-.045em}
 .lead{margin-top:26px;font-size:clamp(1.12rem,2.6vw,1.38rem);line-height:1.5;color:var(--encre-3);max-width:31em}
 .lead strong{color:var(--encre);font-weight:600}
 .hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
-.hero-vue{display:flex;align-items:center;gap:7px;margin-top:18px;font-weight:500;color:var(--encre-2)}
-.hero-vue .ic{color:var(--ok);width:19px;height:19px;stroke-width:2.6}
+.hero-vue{margin-top:18px;font-weight:500;color:var(--encre-2)}
 .hero-alt{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:6px;margin:2px 0 0;color:var(--encre-3);font-size:1rem}
 .hero-alt a{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:500;color:var(--brand-ink);text-decoration:none}
 .hero-alt a:hover{text-decoration:underline}
@@ -168,22 +161,15 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 /* Vendredi, 21 h : le récit, au centre, comme une lettre */
 .recit{display:grid;gap:22px;margin:36px auto 0;max-width:34em;text-align:center;font-size:clamp(1.14rem,2.6vw,1.34rem);line-height:1.6;color:var(--encre-3)}
 .recit strong{color:var(--encre);font-weight:600}
-.vs{display:grid;gap:16px;margin-top:56px}
-.vs-card{border-radius:var(--r-lg);padding:30px 26px 32px;background:#fff}
-.vs-card h3{font-size:1.45rem;letter-spacing:-.025em;display:flex;align-items:center;gap:10px}
-.vs-card h3 svg{width:28px;height:28px}
-.vs-card ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}
-.vs-card li{display:grid;grid-template-columns:24px minmax(0,1fr);gap:11px;align-items:start;color:var(--encre-2);line-height:1.45}
-.vs-card .puce{width:24px;height:24px;border-radius:50%;display:grid;place-items:center}
-.vs-card li .ic{width:13px;height:13px;stroke-width:3}
-.vs-non h3{color:var(--encre-3)}
-.vs-non li{color:var(--encre-3)}
-.vs-non .puce{background:var(--gris);color:#86868B}
-.vs-oui{box-shadow:inset 0 0 0 2px var(--brand)}
-.vs-oui .puce{background:var(--brand-soft);color:var(--brand-ink)}
-.vs-oui strong{font-weight:600}
+.comparatif{width:100%;margin-top:56px;border-collapse:separate;border-spacing:0;table-layout:fixed;background:#fff;border-radius:var(--r-lg);overflow:hidden;font-size:clamp(.95rem,2.4vw,1.06rem);line-height:1.45}
+.comparatif th,.comparatif td{padding:16px 18px;text-align:left;vertical-align:top;border-top:1px solid var(--gris-2)}
+.comparatif thead th{border-top:0;padding-top:22px;font-family:var(--display);font-size:clamp(1.05rem,2.8vw,1.35rem);letter-spacing:-.025em}
+.comparatif thead th:first-child{color:var(--encre-3)}
+.comparatif td:first-child{color:var(--encre-3)}
+.comparatif td+td,.comparatif th+th{border-left:1px solid var(--gris-2)}
+.comparatif td+td{color:var(--encre)}
+@media (min-width:860px){.comparatif th,.comparatif td{padding:18px 30px}.comparatif thead th{padding-top:28px}}
 .vs-note{margin:32px auto 0;max-width:34em;text-align:center;color:var(--encre-3);font-size:1.06rem}
-@media (min-width:860px){.vs{grid-template-columns:1fr 1fr;gap:20px}.vs-card{padding:36px 34px 38px}}
 
 /* Ce qui est compris : une liste nette sur fond noir */
 .menu-carte{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:0 64px}
@@ -197,27 +183,26 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 @media (min-width:860px){.menu-carte{grid-template-columns:1fr 1fr}}
 
 /* Pourquoi nous */
-.atouts{list-style:none;margin:60px 0 0;padding:0;display:grid;gap:16px;counter-reset:a}
-.atout{background:var(--gris);border-radius:var(--r-lg);padding:30px 28px 32px}
-.atout::before{counter-increment:a;content:counter(a);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--degrade);color:#fff;font-weight:700;font-size:1rem;margin-bottom:18px}
+.atouts{list-style:none;margin:56px 0 0;padding:0;display:grid;gap:0 56px}
+.atout{border-top:1px solid var(--line);padding:26px 0 30px}
 .atout h3{font-size:1.35rem;letter-spacing:-.025em;line-height:1.2}
 .atout p{margin-top:8px;color:var(--encre-3);line-height:1.55}
 .signature{margin-top:36px;text-align:center;color:var(--encre-3);font-size:.95rem}
-@media (min-width:760px){.atouts{grid-template-columns:1fr 1fr;gap:20px}.atout{padding:38px 36px 40px}}
+@media (min-width:760px){.atouts{grid-template-columns:1fr 1fr}}
 
 /* Comment ça se passe */
-.steps{list-style:none;margin:60px 0 0;padding:0;display:grid;gap:40px;text-align:center}
-.step-n{display:block;font-family:var(--display);font-weight:700;font-size:3.4rem;line-height:1;letter-spacing:-.05em;color:var(--brand)}
-.step h3{margin-top:14px;font-size:1.3rem;letter-spacing:-.025em}
-.step p{margin:8px auto 0;color:var(--encre-3);max-width:22em}
-.step-meta{display:inline-block;margin-top:12px;font-size:.88rem;font-weight:600;color:var(--brand-ink)}
-@media (min-width:900px){.steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}}
+.steps{max-width:760px;margin:48px auto 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:2.2em minmax(0,1fr);column-gap:8px;padding:24px 0 26px;border-bottom:1px solid var(--line)}
+.step-n{grid-row:span 2;font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.25;color:var(--encre-3)}
+.step h3{font-size:1.3rem;letter-spacing:-.025em;line-height:1.25;text-wrap:wrap}
+.step-meta{font-family:var(--body);font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--encre-3);white-space:nowrap}
+.step p{margin-top:6px;color:var(--encre-3);max-width:36em}
 
 /* Formules */
 .plans{display:grid;gap:18px;margin-top:60px;align-items:stretch}
 .plan{position:relative;display:flex;flex-direction:column;background:var(--gris);border-radius:var(--r-lg);padding:34px 28px 30px}
 .plan.pro{background:#fff;box-shadow:inset 0 0 0 2px var(--brand),0 30px 60px -30px rgba(31,94,255,.35)}
-.conseil{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--degrade);color:#fff;font-weight:600;font-size:.8rem;border-radius:999px;padding:5px 13px}
+.conseil{position:absolute;top:-13px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--brand);color:#fff;font-weight:600;font-size:.8rem;border-radius:999px;padding:5px 13px}
 .plan h3{font-size:1.6rem;letter-spacing:-.03em}
 .plan-desc{color:var(--encre-3);font-size:.98rem;margin-top:6px}
 .price{margin-top:22px;display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px}
@@ -241,7 +226,7 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 .faq-list details p{padding:0 2px 24px;color:var(--encre-3);max-width:44em}
 
 
-/* Photos : grandes, coins arrondis, un léger zoom arrière quand elles arrivent */
+/* Photos : grandes, coins arrondis */
 .photo{margin:56px 0 0}
 .cadre{display:block;border-radius:28px;overflow:hidden;background:var(--gris-2)}
 .photo img{width:100%;height:auto}
@@ -250,14 +235,7 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 .photo.portrait{margin:0;width:100%;max-width:520px;justify-self:center}
 .client-texte h2{font-size:clamp(2.2rem,5.6vw,3.5rem);line-height:1.06}
 .client-texte p{margin-top:18px;color:var(--encre-3);font-size:clamp(1.08rem,2.3vw,1.24rem);line-height:1.5}
-.client-liste{list-style:none;margin:26px 0 0;padding:0;display:grid;gap:12px}
-.client-liste li{display:flex;align-items:center;gap:10px;font-weight:600}
-.client-liste .ic{color:var(--brand);width:20px;height:20px;stroke-width:2.6}
 @media (min-width:900px){.client-grid{grid-template-columns:1fr 1fr;gap:72px}}
-@media (prefers-reduced-motion:no-preference){
-  .js .photo.reveal img{scale:1.08;transition:scale 1.6s var(--ease-out)}
-  .js .photo.reveal.vu img{scale:1}
-}
 
 /* Contact */
 .contact-grid{display:grid;gap:40px;align-items:start}
@@ -269,7 +247,6 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 .d-ic .ic{width:21px;height:21px}
 .direct strong{display:block;font-size:1.02rem;font-weight:600;line-height:1.3}
 .direct small{display:block;color:var(--encre-3);font-size:.88rem;line-height:1.35;overflow-wrap:anywhere}
-.direct .fleche{margin-left:auto;color:var(--encre-3);width:19px;height:19px}
 .d-wa .d-ic{background:var(--wa);color:#fff}
 .d-tel .d-ic{background:var(--brand);color:#fff}
 .d-mail .d-ic{background:#fff;color:var(--encre-2)}
@@ -322,17 +299,8 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 @media (min-width:760px){.fab{padding:0 20px 0 16px}.fab span{display:inline}}
 @media (prefers-reduced-motion:reduce){.fab.cache{transform:none}.faq-list summary .ic{transition:none}}
 
-/* Mouvement : doux et lent, comme sur les pages produit. Coupé si moins d'animations demandé. */
+/* Mouvement : seulement en réponse à un geste (appui, menu, FAQ). Rien n'apparaît en fondu. Coupé si moins d'animations demandé. */
 @media (prefers-reduced-motion:no-preference){
-  .hero-texte>*{animation:monte .9s both var(--ease-out)}
-  .hero-texte>:nth-child(2){animation-delay:.06s}
-  .hero-texte>:nth-child(3){animation-delay:.16s}
-  .hero-texte>:nth-child(4){animation-delay:.3s}
-  .hero-texte>:nth-child(5){animation-delay:.4s}
-  .hero-texte>:nth-child(6){animation-delay:.46s}
-  .hero-texte>:nth-child(7){animation-delay:.5s}
-  .js .reveal{opacity:0;translate:0 30px;transition-property:opacity,translate,transform,background-color;transition-duration:.9s,.9s,.3s,.2s;transition-timing-function:var(--ease-out);transition-delay:var(--d,0s),var(--d,0s),0s,0s}
-  .js .reveal.vu{opacity:1;translate:none}
   .btn:active{transform:scale(.97);transition-duration:.08s}
   .direct a:active{transform:scale(.98);transition-duration:.08s}
   .fab:active{transform:scale(.92);transition-duration:.08s}
@@ -345,27 +313,20 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
   .form-ok:not([hidden]) .ok-ic .ic{stroke-dasharray:22;stroke-dashoffset:22;animation:trace .45s .25s forwards var(--ease-out)}
   .spin{animation:tourne .7s linear infinite}
 }
-@media (hover:hover) and (prefers-reduced-motion:no-preference){
-  .btn:hover .go,.direct a:hover .fleche,.lien:hover .ic{animation:elan .42s forwards var(--ease-out)}
-}
-@keyframes monte{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes apparait{from{opacity:0}to{opacity:1}}
 @keyframes deroule{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 @keyframes deplie{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 @keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
 @keyframes erreur{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 @keyframes trace{to{stroke-dashoffset:0}}
 @keyframes tourne{to{transform:rotate(1turn)}}
-@keyframes elan{30%{transform:translateX(-3px)}to{transform:translateX(4px)}}
-@media print{.site-header,.fab{display:none}.js .reveal{opacity:1!important;translate:none!important}}
+@media print{.site-header,.fab{display:none}}
 </style>
-<script src="assets/app.js?v=20261216s" defer></script>
+<script src="assets/app.js?v=20261221a" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="logo" viewBox="0 0 48 48"><defs><linearGradient id="logo-g" x1="6" y1="2" x2="44" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0566FD"/><stop offset=".5" stop-color="#2F5CFE"/><stop offset="1" stop-color="#8641FC"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logo-g)"/><path d="M24 15l7.79 4.5v9L24 33l-7.79-4.5v-9z" fill="none" stroke="#F5F8FD" stroke-width="4.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
-  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -399,11 +360,11 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
     <a class="btn btn-primary btn-sm nav-cta" href="#contact"><span class="cta-long">Devis gratuit</span><span class="cta-court">Devis</span></a>
     <button class="menu-btn" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="mobile-menu" id="menu-mobile" aria-label="Menu" hidden>
-      <a href="#vendredi">Pourquoi un site<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="#carte">Ce qui est compris<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="#nous">Pourquoi nous<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="#tarifs">Tarifs<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-      <a href="#faq">Questions fréquentes<svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      <a href="#vendredi">Pourquoi un site</a>
+      <a href="#carte">Ce qui est compris</a>
+      <a href="#nous">Pourquoi nous</a>
+      <a href="#tarifs">Tarifs</a>
+      <a href="#faq">Questions fréquentes</a>
       <a class="btn btn-primary" href="#contact">Demander mon devis gratuit</a>
     </nav>
   </div>
@@ -413,14 +374,12 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 <section class="hero" id="top" aria-labelledby="titre">
   <div class="container hero-grid">
     <div class="hero-texte">
-      <p class="avant script">Sites pour les restos de Montereau-Fault-Yonne et du coin</p>
-      <h1 id="titre"><span class="ligne">Vos clients</span> <span class="ligne">commandent</span> <span class="ligne rouge">chez vous.</span></h1>
-      <p class="pas-appli script">Pas sur une appli.</p>
-      <p class="lead">On crée le site de votre restaurant. Vos clients choisissent sur votre carte, et la commande arrive toute prête sur votre WhatsApp. <strong><mark class="surligne s1">Pas de commission&nbsp;: ce que vous cuisinez, vous l’encaissez.</mark></strong></p>
+      <h1 id="titre">Vos clients commandent chez vous.</h1>
+      <p class="lead">On crée le site des restaurants de Montereau-Fault-Yonne et du coin. Vos clients choisissent sur votre carte, sans passer par une appli, et la commande arrive toute prête sur votre WhatsApp. <strong><mark class="surligne s1">Vous ne payez aucune commission&nbsp;: ce que vous cuisinez, vous l’encaissez.</mark></strong></p>
       <div class="hero-ctas">
-        <a class="btn btn-primary" href="#contact">Demander mon devis gratuit<svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="btn btn-primary" href="#contact">Demander mon devis gratuit</a>
       </div>
-      <p class="hero-vue"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vous voyez votre site avant de signer.</p>
+      <p class="hero-vue">Vous voyez votre site avant de signer.</p>
       <p class="hero-alt">Vous préférez écrire&nbsp;? <a href="https://wa.me/33763676191?text=Bonjour%20ConvertWEB%2C%20je%20souhaite%20un%20devis%20pour%20mon%20restaurant." target="_blank" rel="noopener"><svg class="ic ic-fill ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Écrivez-nous sur WhatsApp</a></p>
     </div>
 
@@ -433,62 +392,48 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 
 <section class="section gris" id="vendredi" aria-labelledby="vendredi-titre">
   <div class="container">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2 id="vendredi-titre">Vendredi, 21&nbsp;h.</h2>
       <p class="script">Vous connaissez la scène.</p>
     </div>
-    <div class="recit reveal">
-      <p>La plaque est pleine, la friteuse sonne, trois livreurs attendent au comptoir. Vous envoyez sans vous arrêter, depuis l’ouverture.</p>
+    <div class="recit">
+      <p>La plaque est pleine, la friteuse sonne et trois livreurs attendent au comptoir. Vous envoyez sans vous arrêter depuis l’ouverture.</p>
       <p>Et à la fin du mois, sur chaque commande passée par les applis, <strong>une part est partie ailleurs&nbsp;: <mark class="surligne s2">souvent 15 à 30&nbsp;% du ticket.</mark></strong> Même pour les clients qui viennent chez vous depuis des années.</p>
-      <p>Vos habitués n’ont pas besoin d’une appli pour vous trouver. Ils ont juste besoin <mark class="surligne s3">d’un lien vers <strong>votre</strong> carte.</mark></p>
+      <p>Pour commander chez vous, vos habitués ont juste besoin <mark class="surligne s3">d’un lien vers <strong>votre</strong> carte.</mark></p>
     </div>
-    <figure class="photo reveal"><span class="cadre"><img src="assets/img/amis-1000.webp" srcset="assets/img/amis-640.webp 640w, assets/img/amis-1000.webp 1000w, assets/img/amis-1400.webp 1400w" sizes="(min-width:1120px) 1080px, calc(100vw - 40px)" width="1400" height="788" loading="lazy" decoding="async" alt="Quatre amis discutent et rient autour de pizzas, dans un restaurant"></span></figure>
-    <div class="vs">
-      <div class="vs-card vs-non reveal">
-        <h3>Sur les applis</h3>
-        <ul>
-          <li><span class="puce"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>Une commission prélevée sur chaque commande</li>
-          <li><span class="puce"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>Vos concurrents affichés juste à côté de vous</li>
-          <li><span class="puce"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>Le contact avec vos clients passe par l’appli</li>
-          <li><span class="puce"><svg class="ic" aria-hidden="true"><use href="#i-x"/></svg></span>Une fiche qui ressemble à toutes les autres</li>
-        </ul>
-      </div>
-      <div class="vs-card vs-oui reveal">
-        <h3><svg aria-hidden="true"><use href="#logo"/></svg>Sur votre site</h3>
-        <ul>
-          <li><span class="puce"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span><strong>0&nbsp;% de commission</strong>&nbsp;: la vente est à vous</span></li>
-          <li><span class="puce"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Votre restaurant, et rien d’autre à l’écran</span></li>
-          <li><span class="puce"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Vos clients vous écrivent en direct sur WhatsApp</span></li>
-          <li><span class="puce"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><span>Votre nom, votre carte, vos couleurs</span></li>
-        </ul>
-      </div>
-    </div>
-    <p class="vs-note script reveal">Gardez les applis pour la livraison si vous voulez. <strong>Votre site, c’est pour vos habitués.</strong></p>
+    <figure class="photo"><span class="cadre"><img src="assets/img/amis-1000.webp" srcset="assets/img/amis-640.webp 640w, assets/img/amis-1000.webp 1000w, assets/img/amis-1400.webp 1400w" sizes="(min-width:1120px) 1080px, calc(100vw - 40px)" width="1400" height="788" loading="lazy" decoding="async" alt="Quatre amis discutent et rient autour de pizzas, dans un restaurant"></span></figure>
+    <table class="comparatif">
+      <caption class="sr-only">Commander par une appli de livraison ou sur votre propre site</caption>
+      <thead><tr><th scope="col">Sur les applis</th><th scope="col">Sur votre site</th></tr></thead>
+      <tbody>
+        <tr><td>Une commission sur chaque commande</td><td><strong>0&nbsp;% de commission</strong>, la vente est à vous</td></tr>
+        <tr><td>Vos concurrents affichés juste à côté de vous</td><td>Votre restaurant, et rien d’autre à l’écran</td></tr>
+        <tr><td>Le contact avec vos clients passe par l’appli</td><td>Vos clients vous écrivent en direct sur WhatsApp</td></tr>
+        <tr><td>Une fiche qui ressemble à toutes les autres</td><td>Votre nom, votre carte et vos couleurs</td></tr>
+      </tbody>
+    </table>
+    <p class="vs-note script">Gardez les applis pour la livraison si vous voulez. <strong>Votre site, c’est pour vos habitués.</strong></p>
   </div>
 </section>
 
 <section class="section" id="client" aria-labelledby="client-titre">
   <div class="container client-grid">
-    <figure class="photo portrait reveal"><span class="cadre"><img src="assets/img/telephone-1000.webp" srcset="assets/img/telephone-640.webp 640w, assets/img/telephone-1000.webp 1000w, assets/img/telephone-1300.webp 1300w" sizes="(min-width:900px) 520px, calc(100vw - 40px)" width="1300" height="1625" loading="lazy" decoding="async" alt="Une personne choisit des tacos, des frites et des boissons sur le site d’un restaurant, depuis son téléphone"></span></figure>
-    <div class="client-texte reveal">
+    <figure class="photo portrait"><span class="cadre"><img src="assets/img/telephone-1000.webp" srcset="assets/img/telephone-640.webp 640w, assets/img/telephone-1000.webp 1000w, assets/img/telephone-1300.webp 1300w" sizes="(min-width:900px) 520px, calc(100vw - 40px)" width="1300" height="1625" loading="lazy" decoding="async" alt="Une personne choisit des tacos, des frites et des boissons sur le site d’un restaurant, depuis son téléphone"></span></figure>
+    <div class="client-texte">
       <h2 id="client-titre">Pour vos clients, quelques secondes suffisent.</h2>
       <p>Ils ouvrent votre carte sur leur téléphone, choisissent, puis appuient sur «&nbsp;Commander&nbsp;». <strong>La commande part toute prête sur votre WhatsApp.</strong></p>
-      <ul class="client-liste">
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pas d’appli à télécharger</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pas de compte à créer</li>
-        <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Pas de frais en plus pour eux</li>
-      </ul>
+      <p>Ils n’ont rien à télécharger ni de compte à créer, et ça ne leur coûte pas un centime de plus.</p>
     </div>
   </div>
 </section>
 
 <section class="section noir" id="carte" aria-labelledby="carte-titre">
   <div class="container">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2 id="carte-titre">La carte de votre site</h2>
       <p class="script">Tout est compris dans le prix.</p>
     </div>
-    <ul class="menu-carte reveal">
+    <ul class="menu-carte">
       <li><div class="plat"><h3>Votre carte en ligne</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Vos plats avec photos, prix et options&nbsp;: sauces, suppléments, menus.</p></li>
       <li><div class="plat"><h3>Commande sur WhatsApp</h3><span class="points" aria-hidden="true"></span><span class="compris pro">Restaurant Pro</span></div><p>Panier, total et heure de retrait&nbsp;: la commande arrive complète sur votre téléphone.</p></li>
       <li><div class="plat"><h3>Ouvert ou fermé, en direct</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Vos horaires s’affichent, et le site indique s’il est ouvert en ce moment.</p></li>
@@ -496,49 +441,49 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
       <li><div class="plat"><h3>Bien vu sur Google</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Titres, descriptions et données structurées pour ressortir dans les recherches près de chez vous.</p></li>
       <li><div class="plat"><h3>Rapide sur téléphone</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Un site léger, pensé d’abord pour le mobile, qui s’ouvre vite même avec une connexion moyenne.</p></li>
       <li><div class="plat"><h3>Hébergé et sécurisé</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Hébergement, cadenas HTTPS et maintenance compris dans l’abonnement.</p></li>
-      <li><div class="plat"><h3>Modifications</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Un prix change&nbsp;? Un nouveau plat&nbsp;? Un message, et <strong>c’est fait sous 24&nbsp;h ouvrées.</strong></p></li>
+      <li><div class="plat"><h3>Modifications</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Un prix qui change ou un nouveau plat&nbsp;: envoyez un message, <strong>c’est fait sous 24&nbsp;h ouvrées.</strong></p></li>
     </ul>
   </div>
 </section>
 
 <section class="section" id="nous" aria-labelledby="nous-titre">
   <div class="container">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2 id="nous-titre">On ne fait que des restos.</h2>
       <p>Une agence web classique fait un site pour un garage, puis pour un cabinet, puis pour une boutique. Nous, on fait une seule chose&nbsp;: <strong>des sites qui font commander les clients d’un restaurant.</strong></p>
     </div>
-    <figure class="photo reveal"><span class="cadre"><img src="assets/img/gerante-1000.webp" srcset="assets/img/gerante-640.webp 640w, assets/img/gerante-1000.webp 1000w, assets/img/gerante-1400.webp 1400w" sizes="(min-width:1120px) 1080px, calc(100vw - 40px)" width="1400" height="788" loading="lazy" decoding="async" alt="Une gérante sourit, bras croisés, devant le comptoir de son restaurant"></span><figcaption>Pour les gérants qui n’ont pas une minute à perdre.</figcaption></figure>
-    <ol class="atouts">
-      <li class="atout reveal"><h3>Votre site, avant de signer</h3><p>On prépare une première version avec votre vraie carte, et on vous la montre au restaurant, sur téléphone. <mark class="surligne s4"><strong>Vous décidez après l’avoir vue,</strong> pas sur une promesse.</mark></p></li>
-      <li class="atout reveal"><h3>Fait pour la commande</h3><p>Menus, sauces, suppléments, viande au choix, heure de retrait&nbsp;: tout est déjà prévu. <strong>Vos clients commandent comme au comptoir, sans se tromper.</strong></p></li>
-      <li class="atout reveal"><h3>Des prix affichés</h3><p>Pas de «&nbsp;prix sur devis&nbsp;». <strong>Vous savez dès maintenant ce que coûte votre site</strong>, à la création et chaque mois.</p></li>
-      <li class="atout reveal"><h3>Un seul interlocuteur, à Montereau</h3><p>Pas de standard, pas de ticket&nbsp;: vous avez <strong>le numéro direct de la personne qui fait votre site</strong>, et on passe vous voir au restaurant.</p></li>
-    </ol>
-    <p class="signature script reveal">ConvertWEB, Montereau-Fault-Yonne (77)</p>
+    <figure class="photo"><span class="cadre"><img src="assets/img/gerante-1000.webp" srcset="assets/img/gerante-640.webp 640w, assets/img/gerante-1000.webp 1000w, assets/img/gerante-1400.webp 1400w" sizes="(min-width:1120px) 1080px, calc(100vw - 40px)" width="1400" height="788" loading="lazy" decoding="async" alt="Une gérante sourit, bras croisés, devant le comptoir de son restaurant"></span><figcaption>Pour les gérants qui n’ont pas une minute à perdre.</figcaption></figure>
+    <ul class="atouts">
+      <li class="atout"><h3>Votre site, avant de signer</h3><p>On prépare une première version avec votre vraie carte, et on vous la montre au restaurant, sur téléphone. <mark class="surligne s4"><strong>Vous décidez une fois que vous l’avez vue.</strong></mark></p></li>
+      <li class="atout"><h3>Fait pour la commande</h3><p>Menus, sauces, suppléments, viande au choix, heure de retrait&nbsp;: tout est déjà prévu. <strong>Vos clients commandent comme au comptoir, sans se tromper.</strong></p></li>
+      <li class="atout"><h3>Des prix affichés</h3><p>Les prix sont sur cette page&nbsp;: <strong>vous savez dès maintenant ce que coûte votre site</strong>, à la création et chaque mois.</p></li>
+      <li class="atout"><h3>Un seul interlocuteur, à Montereau</h3><p>Vous avez <strong>le numéro direct de la personne qui fait votre site</strong>, et on passe vous voir au restaurant.</p></li>
+    </ul>
+    <p class="signature script">ConvertWEB, Montereau-Fault-Yonne (77)</p>
   </div>
 </section>
 
 <section class="section gris" id="methode" aria-labelledby="methode-titre">
   <div class="container">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2 id="methode-titre">Comment ça se passe</h2>
     </div>
     <ol class="steps">
-      <li class="step reveal"><span class="step-n" aria-hidden="true">1</span><h3>On fait connaissance</h3><p>Par téléphone, sur WhatsApp ou directement au restaurant. On regarde ensemble ce dont vous avez besoin.</p><span class="step-meta">15 minutes</span></li>
-      <li class="step reveal"><span class="step-n" aria-hidden="true">2</span><h3>On crée votre site</h3><p>Envoyez-nous votre carte et quelques photos. <strong>On s’occupe de tout le reste, textes compris.</strong></p><span class="step-meta">5 à 10 jours ouvrés</span></li>
-      <li class="step reveal"><span class="step-n" aria-hidden="true">3</span><h3>Vous recevez vos commandes</h3><p>Vous validez, on met en ligne. Ensuite, on gère l’hébergement, la sécurité et vos changements.</p><span class="step-meta">suivi inclus</span></li>
+      <li class="step"><span class="step-n" aria-hidden="true">1.</span><h3>On fait connaissance <span class="step-meta">· 15 minutes</span></h3><p>Par téléphone, sur WhatsApp ou directement au restaurant. On regarde ensemble ce dont vous avez besoin.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">2.</span><h3>On crée votre site <span class="step-meta">· 5 à 10 jours ouvrés</span></h3><p>Envoyez-nous votre carte et quelques photos. <strong>On s’occupe de tout le reste, textes compris.</strong></p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">3.</span><h3>Vous recevez vos commandes</h3><p>Quand vous validez, on met le site en ligne. Ensuite, on s’occupe de l’hébergement, de la sécurité et de vos changements.</p></li>
     </ol>
   </div>
 </section>
 
 <section class="section" id="tarifs" aria-labelledby="tarifs-titre">
   <div class="container">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2 id="tarifs-titre">Les formules</h2>
-      <p>Un prix pour la création, puis un abonnement mensuel qui couvre l’hébergement, la maintenance et vos modifications. <strong>Sans engagement.</strong></p>
+      <p>Un prix pour la création, puis un abonnement mensuel qui couvre l’hébergement, la maintenance et vos modifications, <strong>sans engagement</strong>.</p>
     </div>
     <div class="plans">
-      <article class="plan reveal" aria-labelledby="p1">
+      <article class="plan" aria-labelledby="p1">
         <h3 id="p1">Essentiel</h3>
         <p class="plan-desc">Un beau site avec votre carte.</p>
         <p class="price"><b>195&nbsp;€</b><span>à la création</span></p>
@@ -552,7 +497,7 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
         </ul>
         <a class="btn btn-ghost" href="#contact" data-offre="essentiel">Choisir Essentiel</a>
       </article>
-      <article class="plan pro reveal" aria-labelledby="p2">
+      <article class="plan pro" aria-labelledby="p2">
         <span class="conseil">Notre conseil</span>
         <h3 id="p2">Restaurant Pro</h3>
         <p class="plan-desc">Votre site, et les commandes sur WhatsApp.</p>
@@ -569,7 +514,7 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
         </ul>
         <a class="btn btn-primary" href="#contact" data-offre="pro">Choisir Restaurant Pro</a>
       </article>
-      <article class="plan reveal" aria-labelledby="p3">
+      <article class="plan" aria-labelledby="p3">
         <h3 id="p3">Premium</h3>
         <p class="plan-desc">Tout, avec un suivi poussé de votre référencement.</p>
         <p class="price"><b>495&nbsp;€</b><span>à la création</span></p>
@@ -584,51 +529,51 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
         <a class="btn btn-ghost" href="#contact" data-offre="premium">Choisir Premium</a>
       </article>
     </div>
-    <p class="fine reveal">Prix nets&nbsp;: TVA non applicable, article&nbsp;293&nbsp;B du CGI. Sans engagement de durée&nbsp;: vous arrêtez quand vous voulez, avec 30&nbsp;jours de préavis.</p>
+    <p class="fine">Prix nets&nbsp;: TVA non applicable, article&nbsp;293&nbsp;B du CGI. Il n’y a pas d’engagement de durée&nbsp;: vous arrêtez quand vous voulez, avec 30&nbsp;jours de préavis.</p>
   </div>
 </section>
 
 <section class="section gris" id="faq" aria-labelledby="faq-titre">
   <div class="container">
-    <div class="sec-head reveal">
+    <div class="sec-head">
       <h2 id="faq-titre">Vos questions</h2>
       <p class="script">Celles qu’on nous pose au comptoir.</p>
     </div>
     <div class="faq-list">
-      <details class="reveal"><summary>Combien de temps faut-il pour créer mon site&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Une fois vos contenus reçus (carte, photos, logo), votre site est prêt en 5 à 10 jours ouvrés pour les offres Essentiel et Restaurant Pro, et en 10 à 15 jours pour Premium, à cause de l’audit de référencement.</p></details>
-      <details class="reveal"><summary>Puis-je voir mon site avant de m’engager&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. On prépare une première version de votre site avec votre carte, et on vous la montre au restaurant, sur téléphone. Vous décidez ensuite, sans obligation.</p></details>
-      <details class="reveal"><summary>Comment fonctionnent les commandes WhatsApp&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Le client compose sa commande sur votre site, puis appuie sur «&nbsp;Commander&nbsp;». WhatsApp s’ouvre avec un message déjà écrit (plats, total, heure, prénom), qu’il vous envoie. Vous confirmez en répondant. <strong>Zéro commission, aucune application à installer.</strong></p></details>
-      <details class="reveal"><summary>Est-ce que je peux garder Uber Eats ou Deliveroo&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. <strong>Votre site ne vous oblige à rien arrêter</strong>&nbsp;: il permet à vos clients, surtout les habitués, de commander directement chez vous, sans commission.</p></details>
-      <details class="reveal"><summary>Puis-je modifier mon site après la mise en ligne&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. Les modifications (carte, prix, photos, horaires) sont incluses dans l’abonnement. Envoyez votre demande par WhatsApp ou par e-mail&nbsp;: c’est traité sous 24&nbsp;h ouvrées.</p></details>
-      <details class="reveal"><summary>Je ne suis pas à l’aise avec l’informatique. C’est un problème&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Pas du tout. <strong>Vous n’avez rien à installer ni à gérer.</strong> Pour un changement, vous nous envoyez un message, et on s’occupe du reste.</p></details>
-      <details class="reveal"><summary>Le référencement sur Google est-il inclus&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui, dès l’offre Essentiel&nbsp;: titres et descriptions optimisés, et données structurées pour que Google comprenne votre restaurant. L’offre Restaurant Pro ajoute un référencement local avancé, et Premium un audit complet.</p></details>
-      <details class="reveal"><summary>Y a-t-il un engagement de durée&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Non. <strong>Vous pouvez arrêter à tout moment</strong>, avec 30&nbsp;jours de préavis et sans pénalité. Tant que l’abonnement est actif, on gère l’hébergement, la maintenance et la sécurité. Si vous arrêtez, le site est retiré de l’hébergement&nbsp;; vos contenus (textes, photos, logo) et votre nom de domaine restent à vous.</p></details>
-      <details class="reveal"><summary>Qui est propriétaire du site et de son contenu&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Vos contenus (textes, photos, logo), vos données et votre nom de domaine (si vous l’avez déposé) vous appartiennent, à vie. Le code du site reste notre propriété&nbsp;: c’est ce qui nous permet d’inclure l’hébergement, la maintenance et les mises à jour dans l’abonnement, sans frais cachés. Vous voulez racheter le code pour devenir pleinement propriétaire&nbsp;? C’est possible avec une offre de cession, sur devis.</p></details>
+      <details><summary>Combien de temps faut-il pour créer mon site&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Une fois vos contenus reçus (carte, photos, logo), votre site est prêt en 5 à 10 jours ouvrés pour les offres Essentiel et Restaurant Pro, et en 10 à 15 jours pour Premium, à cause de l’audit de référencement.</p></details>
+      <details><summary>Puis-je voir mon site avant de m’engager&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. On prépare une première version de votre site avec votre carte, et on vous la montre au restaurant, sur téléphone. Vous décidez ensuite, sans obligation.</p></details>
+      <details><summary>Comment fonctionnent les commandes WhatsApp&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Le client compose sa commande sur votre site, puis appuie sur «&nbsp;Commander&nbsp;». WhatsApp s’ouvre avec un message déjà écrit (plats, total, heure, prénom), qu’il vous envoie. Vous confirmez en répondant. <strong>Il n’y a aucune commission, et personne n’a d’application à installer.</strong></p></details>
+      <details><summary>Est-ce que je peux garder Uber Eats ou Deliveroo&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. <strong>Votre site ne vous oblige à rien arrêter</strong>&nbsp;: il permet à vos clients, surtout les habitués, de commander directement chez vous, sans commission.</p></details>
+      <details><summary>Puis-je modifier mon site après la mise en ligne&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui. Les modifications (carte, prix, photos, horaires) sont incluses dans l’abonnement. Envoyez votre demande par WhatsApp ou par e-mail&nbsp;: c’est traité sous 24&nbsp;h ouvrées.</p></details>
+      <details><summary>Je ne suis pas à l’aise avec l’informatique. C’est un problème&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Pas du tout. <strong>Vous n’avez rien à installer ni à gérer.</strong> Pour un changement, vous nous envoyez un message, et on s’occupe du reste.</p></details>
+      <details><summary>Le référencement sur Google est-il inclus&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui, dès l’offre Essentiel&nbsp;: titres et descriptions optimisés, et données structurées pour que Google comprenne votre restaurant. L’offre Restaurant Pro ajoute un référencement local avancé, et Premium un audit complet.</p></details>
+      <details><summary>Y a-t-il un engagement de durée&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Non. <strong>Vous pouvez arrêter à tout moment</strong>, avec 30&nbsp;jours de préavis et sans pénalité. Tant que l’abonnement est actif, on gère l’hébergement, la maintenance et la sécurité. Si vous arrêtez, le site est retiré de l’hébergement&nbsp;; vos contenus (textes, photos, logo) et votre nom de domaine restent à vous.</p></details>
+      <details><summary>Qui est propriétaire du site et de son contenu&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Vos contenus (textes, photos, logo), vos données et votre nom de domaine (si vous l’avez déposé) vous appartiennent, à vie. Le code du site reste notre propriété&nbsp;: c’est ce qui nous permet d’inclure l’hébergement, la maintenance et les mises à jour dans l’abonnement, sans frais cachés. Vous voulez racheter le code pour devenir pleinement propriétaire&nbsp;? C’est possible avec une offre de cession, sur devis.</p></details>
     </div>
   </div>
 </section>
 
 <section class="section" id="contact" aria-labelledby="contact-titre">
   <div class="container contact-grid">
-    <div class="reveal">
+    <div>
       <div class="sec-head">
         <h2 id="contact-titre">On en parle&nbsp;?</h2>
         <p class="script">Au resto, au téléphone ou sur WhatsApp.</p>
-        <p>Devis gratuit, réponse sous 24&nbsp;h. Le plus rapide&nbsp;: un message WhatsApp.</p>
+        <p>Le devis est gratuit et on vous répond sous 24&nbsp;h. Le plus rapide, c’est un message sur WhatsApp.</p>
       </div>
       <div class="direct">
-        <a class="d-wa" href="https://wa.me/33763676191?text=Bonjour%20ConvertWEB%2C%20je%20souhaite%20un%20devis%20pour%20mon%20restaurant." target="_blank" rel="noopener"><span class="d-ic"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-wa"/></svg></span><span><strong>Écrire sur WhatsApp</strong><small>Le plus rapide · réponse même le soir</small></span><svg class="ic fleche" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="d-tel" href="tel:+33763676191"><span class="d-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong>07 63 67 61 91</strong><small>Appelez-nous directement</small></span><svg class="ic fleche" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="d-mail" href="mailto:contact.convertweb@gmail.com"><span class="d-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><strong>Par e-mail</strong><small>contact.convertweb@gmail.com</small></span><svg class="ic fleche" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="d-wa" href="https://wa.me/33763676191?text=Bonjour%20ConvertWEB%2C%20je%20souhaite%20un%20devis%20pour%20mon%20restaurant." target="_blank" rel="noopener"><span class="d-ic"><svg class="ic ic-fill" aria-hidden="true"><use href="#i-wa"/></svg></span><span><strong>Écrire sur WhatsApp</strong><small>Le plus rapide · réponse même le soir</small></span></a>
+        <a class="d-tel" href="tel:+33763676191"><span class="d-ic"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg></span><span><strong>07 63 67 61 91</strong><small>Appelez-nous directement</small></span></a>
+        <a class="d-mail" href="mailto:contact.convertweb@gmail.com"><span class="d-ic"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg></span><span><strong>Par e-mail</strong><small>contact.convertweb@gmail.com</small></span></a>
       </div>
       <p class="zone"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Montereau-Fault-Yonne et alentours (77)</p>
     </div>
 
-    <div class="form-card reveal">
+    <div class="form-card">
       <form id="form-devis" action="https://formspree.io/f/xgojdnlo" method="POST" aria-labelledby="form-titre">
         <h3 id="form-titre">Ou laissez vos coordonnées</h3>
         <p class="intro">On vous rappelle avec une proposition adaptée.</p>
-        <input type="hidden" name="_subject" value="Nouvelle demande de devis — ConvertWEB">
+        <input type="hidden" name="_subject" value="Nouvelle demande de devis ConvertWEB">
         <div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <div class="fields">
           <div class="field"><label for="f-nom">Votre nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="e-nom"><span class="err" id="e-nom"></span></div>
@@ -645,7 +590,7 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
           </div>
           <div class="field f-full"><label for="f-message">Votre message <span class="opt">(facultatif)</span></label><textarea id="f-message" name="message" placeholder="Type de cuisine, ce que vous aimeriez sur votre site…"></textarea></div>
         </div>
-        <button class="btn btn-primary" type="submit" id="f-envoyer">Recevoir mon devis gratuit<svg class="ic go" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+        <button class="btn btn-primary" type="submit" id="f-envoyer">Recevoir mon devis gratuit</button>
         <p class="form-statut" id="f-statut" role="alert"></p>
         <p class="form-legal">Vos coordonnées servent uniquement à vous recontacter au sujet de votre demande. Elles ne sont ni revendues ni partagées. <a href="politique-de-confidentialite.html">En savoir plus</a></p>
       </form>
