@@ -1,4 +1,4 @@
-/* ConvertWEB : menu, défilement, apparitions et formulaire de devis. */
+/* ConvertWEB : menu, défilement, surligneur et formulaire de devis. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -83,21 +83,6 @@
       };
       enCours = requestAnimationFrame(pas);
     });
-  }
-
-  /* Apparition des blocs : ceux qui arrivent ensemble entrent l'un après l'autre */
-  const blocs = $$('.reveal');
-  if ('IntersectionObserver' in window && !reduit && blocs.length) {
-    blocs.forEach(el => { if (el.getBoundingClientRect().top < window.innerHeight * 0.92) el.classList.add('vu'); });
-    document.documentElement.classList.add('js');
-    const io = new IntersectionObserver(entrees => {
-      entrees.filter(en => en.isIntersecting).forEach((en, i) => {
-        en.target.style.setProperty('--d', Math.min(i, 5) * 70 + 'ms');
-        en.target.classList.add('vu');
-        io.unobserve(en.target);
-      });
-    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
-    blocs.forEach(el => { if (!el.classList.contains('vu')) io.observe(el); });
   }
 
   /* Surligneur : le trait se pose quand la phrase arrive à l'écran */
