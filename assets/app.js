@@ -40,7 +40,11 @@
     document.addEventListener('click', e => {
       if (!menu.hidden && !e.target.closest('#menu-mobile, #btn-menu')) ouvrir(false);
     });
-    window.matchMedia('(min-width: 960px)').addEventListener('change', () => ouvrir(false));
+    /* Au clavier : le menu se referme quand on en sort */
+    [btnMenu, menu].forEach(el => el.addEventListener('focusout', e => {
+      if (!menu.hidden && e.relatedTarget && e.relatedTarget !== btnMenu && !menu.contains(e.relatedTarget)) ouvrir(false);
+    }));
+    window.matchMedia('(min-width: 60em)').addEventListener('change', () => ouvrir(false));
   }
 
   /* Liens internes : défilement court (0,65 s au plus), qui démarre et s'arrête en douceur.
@@ -129,6 +133,7 @@
       const brut = v.trim();
       let d = chiffres(brut);
       if (/^00/.test(brut)) d = d.slice(2);
+      if (international(brut)) d = d.replace(/^330(?=\d{9}$)/, '33'); /* +33 (0)6… : le 0 est en trop */
       if (international(brut)) return d.startsWith('33') && d.length === 11 ? `+33 ${d.charAt(2)} ${paires(d.slice(3))}` : brut.replace(/\s+/g, ' ');
       if (d.length === 10 && d.startsWith('0')) return paires(d);
       if (d.length === 9 && !d.startsWith('0')) return paires('0' + d);
@@ -149,10 +154,10 @@
       resto: v => (v.trim() ? '' : 'Indiquez le nom de votre restaurant.'),
       tel: v => {
         const d = chiffres(v);
-        const ok = international(v) ? d.length >= 10 && d.length <= 15 : d.startsWith('0') ? d.length === 10 : d.length === 9;
+        const ok = international(v) ? (/^(00)?33/.test(d) ? /^(00)?330?[1-9]\d{8}$/.test(d) : d.length >= 10 && d.length <= 15) : d.startsWith('0') ? d.length === 10 : d.length === 9;
         return ok ? '' : 'Indiquez un numéro de téléphone complet.';
       },
-      email: v => (!v.trim() || /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) ? '' : 'Cette adresse e-mail semble incomplète.'),
+      email: v => (!v.trim() || /^[^\s@]+@([^\s@.]+\.)+[^\s@.]{2,}$/.test(v.trim()) ? '' : 'Cette adresse e-mail semble incomplète.'),
     };
     const verifier = cle => {
       const champ = champs[cle];
@@ -193,9 +198,11 @@
     const statut = $('#f-statut');
     const merci = $('#form-ok');
     const libelle = bouton.innerHTML;
+    let envoi = false;
 
     form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (envoi) return; /* un double appui n'envoie qu'une demande */
       Object.keys(champs).forEach(cle => { champs[cle].value = nettoyer[cle](champs[cle].value); });
       const fautes = Object.keys(champs).filter(cle => !verifier(cle));
       if (fautes.length) {
@@ -208,10 +215,15 @@
         return;
       }
       statut.textContent = '';
-      bouton.disabled = true;
+      envoi = true;
+      /* aria-disabled plutôt que disabled : le clavier reste sur le bouton si l'envoi échoue */
+      bouton.setAttribute('aria-disabled', 'true');
       bouton.innerHTML = '<span class="spin" aria-hidden="true"></span>Envoi en cours…';
+      /* Réseau trop faible : au bout de 25 s, on propose de réessayer au lieu de tourner sans fin */
+      const coupe = new AbortController();
+      const minuterie = setTimeout(() => coupe.abort(), 25000);
       try {
-        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+        const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: coupe.signal });
         if (!r.ok) throw new Error('HTTP ' + r.status);
         const prenomClient = champs.nom.value.trim().split(/\s+/)[0];
         $('#ok-nom').textContent = prenomClient ? ' ' + prenomClient : '';
@@ -220,8 +232,11 @@
         merci.focus();
       } catch (err) {
         statut.textContent = 'L’envoi n’a pas fonctionné. Réessayez, ou écrivez-nous sur WhatsApp au 07 63 67 61 91.';
-        bouton.disabled = false;
+        envoi = false;
+        bouton.removeAttribute('aria-disabled');
         bouton.innerHTML = libelle;
+      } finally {
+        clearTimeout(minuterie);
       }
     });
   }

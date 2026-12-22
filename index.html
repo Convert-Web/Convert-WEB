@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Site internet pour restaurant à Montereau (77) · ConvertWEB</title>
-<meta name="description" content="Création de sites pour restaurants et fast-foods à Montereau (77) : votre carte en ligne et les commandes sur WhatsApp, sans commission, dès 195 €.">
+<meta name="description" content="Création de sites pour restaurants et fast-foods à Montereau (77) : votre carte en ligne dès 195 €, les commandes sur WhatsApp sans commission dès 295 €.">
 <link rel="canonical" href="https://www.convertweb.fr/">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#FFFFFF">
@@ -15,8 +15,8 @@
 <meta property="og:locale" content="fr_FR">
 <meta property="og:url" content="https://www.convertweb.fr/">
 <meta property="og:title" content="ConvertWEB · Des commandes en direct, sans commission">
-<meta property="og:description" content="Sites pour fast-foods et restaurants : votre carte, un panier, et les commandes arrivent sur votre WhatsApp. Dès 195 €.">
-<meta property="og:image" content="https://www.convertweb.fr/og-image.jpg">
+<meta property="og:description" content="Sites pour fast-foods et restaurants : votre carte, un panier, et les commandes arrivent sur votre WhatsApp. Dès 295 €.">
+<meta property="og:image" content="https://www.convertweb.fr/og-image.jpg?v=20261222">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -55,7 +55,7 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--header-h) + 16px)}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-body{margin:0;background:var(--blanc);color:var(--encre);font:400 1.0625rem/1.55 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;letter-spacing:-.01em}
+body{margin:0;background:var(--blanc);color:var(--encre);font:400 1.0625rem/1.55 var(--body);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:clip;overflow-wrap:anywhere;letter-spacing:-.01em}
 img,svg{display:block;max-width:100%}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px}
 button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
@@ -81,12 +81,12 @@ p{margin:0;text-wrap:pretty}
 .btn .ic{width:1.1em;height:1.1em}
 .btn-primary{background:var(--brand);color:#fff}
 .btn-primary:hover{background:var(--brand-ink)}
-.btn-primary:disabled{opacity:.88;cursor:progress}
+.btn-primary[aria-disabled="true"]{opacity:.88;cursor:progress}
 .btn-ghost{background:transparent;border-color:var(--brand);color:var(--brand-ink)}
 .btn-ghost:hover{background:var(--brand-soft)}
 .btn-wa{background:var(--wa);color:var(--wa-ink)}
 .btn-wa:hover{background:#20C35E}
-.btn-sm{--h:40px;padding:0 1.1em;font-size:.9rem}
+.btn-sm{--h:40px;padding:0 1.1em;font-size:min(.9rem,4.6vw)}
 .lien{display:inline-flex;align-items:center;gap:.3em;color:var(--brand-ink);font-weight:500;text-decoration:none;min-height:44px}
 .lien:hover{text-decoration:underline}
 
@@ -94,30 +94,32 @@ p{margin:0;text-wrap:pretty}
 .site-header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);-webkit-backdrop-filter:saturate(1.8) blur(20px);backdrop-filter:saturate(1.8) blur(20px);border-bottom:1px solid transparent;transition:border-color .2s ease}
 .site-header.scrolled{border-bottom-color:rgba(0,0,0,.08)}
 .nav{position:relative;height:var(--header-h);display:flex;align-items:center;gap:10px}
-.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--encre);font-family:var(--display);font-weight:700;font-size:1.1rem;letter-spacing:-.02em}
+.brand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--encre);font-family:var(--display);font-weight:700;font-size:min(1.1rem,5.6vw);letter-spacing:-.02em;min-height:44px}
 .brand svg{width:28px;height:28px}
-.nav-links{display:none;margin:0 0 0 auto;padding:0;list-style:none;gap:2px}
+.nav-links{display:none;margin-left:auto}
+.nav-links ul{display:flex;gap:2px;margin:0;padding:0;list-style:none}
 .nav-links a{display:block;padding:8px 11px;text-decoration:none;color:var(--encre-2);font-size:.88rem;white-space:nowrap}
 .nav-links a:hover{color:var(--encre)}
 .nav-tel{display:none;align-items:center;gap:6px;min-height:44px;padding:0 6px;margin-left:6px;font-size:.88rem;font-weight:600;color:var(--encre);text-decoration:none;white-space:nowrap}
 .nav-tel .ic{width:15px;height:15px;color:var(--brand)}
 .nav-tel:hover{text-decoration:underline}
-.nav-cta{margin-left:auto}
+.nav-cta{position:relative;margin-left:auto}
+.nav-cta::after{content:"";position:absolute;inset:-4px 0}
 .menu-btn{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:12px;border:0;background:transparent;padding:0;color:var(--encre)}
 .menu-btn .ic{width:22px;height:22px}
-.mobile-menu{position:absolute;left:-20px;right:-20px;top:100%;background:rgba(255,255,255,.97);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-bottom:1px solid var(--gris-2);padding:4px 20px 20px}
+.mobile-menu{position:absolute;left:-20px;right:-20px;top:100%;background:var(--blanc);border-bottom:1px solid var(--gris-2);padding:4px 20px 20px;max-height:calc(100vh - var(--header-h));max-height:calc(100dvh - var(--header-h));overflow-y:auto;overscroll-behavior:contain}
 .mobile-menu a:not(.btn){display:block;padding:15px 2px;border-bottom:1px solid var(--gris-2);text-decoration:none;font-weight:600;font-size:1.1rem}
 .mobile-menu .btn{margin-top:16px;width:100%}
 .cta-court{display:none}
 @media (max-width:379px){.cta-long{display:none}.cta-court{display:inline}}
-@media (min-width:1180px){.nav-tel{display:inline-flex}}
-@media (min-width:960px){.nav-links{display:flex}.nav-cta{margin-left:10px}.menu-btn,.mobile-menu{display:none!important}}
+@media (min-width:73.75em){.nav-tel{display:inline-flex}}
+@media (min-width:60em){.nav-links{display:block}.nav-cta{margin-left:10px}.menu-btn,.mobile-menu{display:none!important}}
 
 /* Haut de page : une phrase, beaucoup d'air, le ticket comme seul visuel */
 .hero{padding:64px 0 88px;text-align:center}
 .hero-grid{display:grid;gap:56px;justify-items:center}
 .hero-texte{display:flex;flex-direction:column;align-items:center}
-.hero h1{font-size:clamp(2.6rem,8.6vw,5.4rem);line-height:1.02;letter-spacing:-.045em}
+.hero h1{font-size:clamp(min(2.6rem,13vw),8.6vw,5.4rem);line-height:1.02;letter-spacing:-.045em}
 .lead{margin-top:26px;font-size:clamp(1.12rem,2.6vw,1.38rem);line-height:1.5;color:var(--encre-3);max-width:31em}
 .lead strong{color:var(--encre);font-weight:600}
 .hero-ctas{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:32px}
@@ -195,7 +197,7 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 .step{display:grid;grid-template-columns:2.2em minmax(0,1fr);column-gap:8px;padding:24px 0 26px;border-bottom:1px solid var(--line)}
 .step-n{grid-row:span 2;font-family:var(--display);font-weight:700;font-size:1.3rem;line-height:1.25;color:var(--encre-3)}
 .step h3{font-size:1.3rem;letter-spacing:-.025em;line-height:1.25;text-wrap:wrap}
-.step-meta{font-family:var(--body);font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--encre-3);white-space:nowrap}
+.step-meta{font-family:var(--body);font-size:.95rem;font-weight:500;letter-spacing:0;color:var(--encre-3);display:inline-block}
 .step p{margin-top:6px;color:var(--encre-3);max-width:36em}
 
 /* Formules */
@@ -232,6 +234,7 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 .photo img{width:100%;height:auto}
 .photo figcaption{padding:14px 4px 0;color:var(--encre-3);font-size:.95rem;text-align:center}
 .client-grid{display:grid;gap:44px;align-items:center}
+.client-grid > *{min-width:0}
 .photo.portrait{margin:0;width:100%;max-width:520px;justify-self:center}
 .client-texte h2{font-size:clamp(2.2rem,5.6vw,3.5rem);line-height:1.06}
 .client-texte p{margin-top:18px;color:var(--encre-3);font-size:clamp(1.08rem,2.3vw,1.24rem);line-height:1.5}
@@ -283,10 +286,13 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 /* Pied de page : clair, comme chez Apple */
 .footer{background:var(--gris);color:var(--encre-3);padding:48px 0 calc(28px + env(safe-area-inset-bottom));font-size:.85rem}
 .foot-grid{display:grid;gap:28px}
+.foot-grid > *{min-width:0;overflow-wrap:anywhere}
+.foot-about .brand{margin-block:-8px}
 .foot-about p{margin-top:12px;max-width:30em;font-size:.88rem}
 .footer h2{font-size:.82rem;font-weight:600;color:var(--encre);letter-spacing:-.01em}
 .footer ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:1px}
 .footer ul a{display:inline-block;padding:4px 0;color:var(--encre-3);text-decoration:none;font-size:.88rem}
+@media (pointer:coarse){.footer ul a{padding:11px 0}}
 .footer ul a:hover{color:var(--encre);text-decoration:underline}
 .foot-bottom{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;font-size:.8rem}
 @media (min-width:860px){.foot-grid{grid-template-columns:1.5fr 1fr 1fr 1fr}}
@@ -321,12 +327,12 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 @keyframes tourne{to{transform:rotate(1turn)}}
 @media print{.site-header,.fab{display:none}}
 </style>
-<script src="assets/app.js?v=20261221a" defer></script>
+<script src="assets/app.js?v=20261222a" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="logo" viewBox="0 0 48 48"><defs><linearGradient id="logo-g" x1="6" y1="2" x2="44" y2="48" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#0566FD"/><stop offset=".5" stop-color="#2F5CFE"/><stop offset="1" stop-color="#8641FC"/></linearGradient></defs><rect width="48" height="48" rx="13" fill="url(#logo-g)"/><path d="M24 15l7.79 4.5v9L24 33l-7.79-4.5v-9z" fill="none" stroke="#F5F8FD" stroke-width="4.6" stroke-linejoin="round"/></symbol>
-  <symbol id="i-wa" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
+  <symbol id="i-wa" viewBox="-.4 -.4 24.8 24.8"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M7 7l10 10M17 7 7 17"/></symbol>
   <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
@@ -349,13 +355,13 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
 <header class="site-header">
   <div class="container nav">
     <a class="brand" href="#top" aria-label="ConvertWEB, retour en haut de la page"><svg aria-hidden="true"><use href="#logo"/></svg>ConvertWEB</a>
-    <ul class="nav-links">
+    <nav class="nav-links" aria-label="Sections du site"><ul>
       <li><a href="#vendredi">Pourquoi un site</a></li>
       <li><a href="#carte">Ce qui est compris</a></li>
       <li><a href="#nous">Pourquoi nous</a></li>
       <li><a href="#tarifs">Tarifs</a></li>
       <li><a href="#faq">FAQ</a></li>
-    </ul>
+    </ul></nav>
     <a class="nav-tel" href="tel:+33763676191"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>07 63 67 61 91</a>
     <a class="btn btn-primary btn-sm nav-cta" href="#contact"><span class="cta-long">Devis gratuit</span><span class="cta-court">Devis</span></a>
     <button class="menu-btn" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
@@ -431,7 +437,7 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
   <div class="container">
     <div class="sec-head">
       <h2 id="carte-titre">La carte de votre site</h2>
-      <p class="script">Tout est compris dans le prix.</p>
+      <p class="script">Tout est compris avec Restaurant Pro.</p>
     </div>
     <ul class="menu-carte">
       <li><div class="plat"><h3>Votre carte en ligne</h3><span class="points" aria-hidden="true"></span><span class="compris">compris</span></div><p>Vos plats avec photos, prix et options&nbsp;: sauces, suppléments, menus.</p></li>
@@ -493,7 +499,7 @@ mark.s4{background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Carte interactive</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Référencement local de base</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Hébergement et sécurité inclus</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Modifications sous 24&nbsp;h</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Modifications sous 24&nbsp;h ouvrées</li>
         </ul>
         <a class="btn btn-ghost" href="#contact" data-offre="essentiel">Choisir Essentiel</a>
       </article>

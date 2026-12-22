@@ -16,7 +16,7 @@
 <meta property="og:url" content="https://www.convertweb.fr/politique-de-confidentialite.html">
 <meta property="og:title" content="Politique de confidentialité (RGPD) · ConvertWEB">
 <meta property="og:description" content="Données collectées par le formulaire de devis ConvertWEB, utilisation, durée de conservation, destinataires et vos droits (RGPD). Aucun cookie.">
-<meta property="og:image" content="https://www.convertweb.fr/og-image.jpg">
+<meta property="og:image" content="https://www.convertweb.fr/og-image.jpg?v=20261222">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -28,14 +28,14 @@
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:var(--brand-ink);text-underline-offset:3px}
+a{color:var(--brand-ink);text-underline-offset:3px;overflow-wrap:anywhere}
 :focus-visible{outline:3px solid var(--brand);outline-offset:3px}
 .wrap{width:min(760px,100% - 40px);margin-inline:auto}
 header{border-bottom:1px solid var(--line);background:rgba(247,246,242,.9)}
-header .wrap{height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:"Bricolage",system-ui,sans-serif;font-weight:780;font-size:1.2rem;letter-spacing:-.025em}
+header .wrap{min-height:64px;display:flex;flex-wrap:wrap;overflow-wrap:anywhere;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;min-height:44px;color:var(--ink);font-family:"Bricolage",system-ui,sans-serif;font-weight:780;font-size:1.2rem;letter-spacing:-.025em}
 .brand img{width:32px;height:32px}
-.retour{font-weight:600;font-size:.95rem;text-decoration:none}
+.retour{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.95rem;text-decoration:none}
 main{padding:48px 0 72px}
 h1,h2{font-family:"Bricolage",system-ui,sans-serif;letter-spacing:-.028em;line-height:1.1;margin:0}
 h1{font-size:clamp(2rem,6vw,2.8rem);font-weight:800}
@@ -49,7 +49,7 @@ strong{color:var(--ink)}
 footer{border-top:1px solid var(--line);padding:24px 0 calc(28px + env(safe-area-inset-bottom));color:var(--ink-3);font-size:.9rem}
 footer .wrap{display:flex;flex-direction:column;gap:6px}
 .liens-legaux{display:flex;flex-wrap:wrap;gap:0 18px}
-.liens-legaux a{display:inline-flex;align-items:center;min-height:32px}
+.liens-legaux a{display:inline-flex;align-items:center;min-height:44px}
 .liens-legaux a[aria-current="page"]{color:var(--ink);text-decoration:none;font-weight:650}
 .intro{margin-top:20px}
 </style>
