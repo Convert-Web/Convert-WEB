@@ -1,4 +1,4 @@
-/* ConvertWEB : menu, défilement, surligneur et formulaire de devis. */
+/* ConvertWEB : menu, défilement, commande d'essai et formulaire de devis. */
 (() => {
   'use strict';
   const $ = (s, r = document) => r.querySelector(s);
@@ -14,7 +14,7 @@
   $$('[data-annee]').forEach(el => { el.textContent = String(new Date().getFullYear()); });
 
   /* En-tête : filet sous la barre dès qu'on défile */
-  const entete = $('.site-header');
+  const entete = $('.entete');
   if (entete) {
     const surDefilement = () => entete.classList.toggle('scrolled', window.scrollY > 8);
     surDefilement();
@@ -40,7 +40,7 @@
     document.addEventListener('click', e => {
       if (!menu.hidden && !e.target.closest('#menu-mobile, #btn-menu')) ouvrir(false);
     });
-    window.matchMedia('(min-width: 960px)').addEventListener('change', () => ouvrir(false));
+    window.matchMedia('(min-width: 1000px)').addEventListener('change', () => ouvrir(false));
   }
 
   /* Liens internes : défilement court (0,65 s au plus), qui démarre et s'arrête en douceur.
@@ -85,21 +85,70 @@
     });
   }
 
-  /* Surligneur : le trait se pose quand la phrase arrive à l'écran */
-  const surlignes = $$('mark.surligne');
-  if ('IntersectionObserver' in window && !reduit && surlignes.length) {
+  /* Commande d'essai : chaque appui réécrit le ticket et le message WhatsApp */
+  const carteEssai = $('#carte-essai');
+  const lignesBon = $('#bon-lignes');
+  const totalBon = $('#bon-total');
+  const envoi = $('#essai-envoyer');
+  if (carteEssai && lignesBon && totalBon && envoi) {
     document.documentElement.classList.add('js');
-    const ios = new IntersectionObserver(entrees => {
-      entrees.filter(en => en.isIntersecting).forEach(en => { en.target.classList.add('vu'); ios.unobserve(en.target); });
-    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.6 });
-    surlignes.forEach(el => ios.observe(el));
-  } else {
-    surlignes.forEach(el => el.classList.add('vu'));
+    const euros = c => (c / 100).toFixed(2).replace('.', ',');
+    const icone = id => `<svg class="ic" aria-hidden="true"><use href="#${id}"/></svg>`;
+    const plats = $$('li', carteEssai).map(li => {
+      const plat = { nom: li.dataset.nom, prix: Number(li.dataset.prix), qte: Number(li.dataset.qte) };
+      const boite = document.createElement('span');
+      boite.className = 'qte';
+      boite.innerHTML = `<button type="button" aria-label="Retirer : ${plat.nom}">${icone('i-moins')}</button><output>${plat.qte}</output><button type="button" aria-label="Ajouter : ${plat.nom}">${icone('i-plus')}</button>`;
+      const [moins, plus] = $$('button', boite);
+      const change = n => { plat.qte = Math.min(9, Math.max(0, plat.qte + n)); ecrire(plat); };
+      moins.addEventListener('click', () => change(-1));
+      plus.addEventListener('click', () => change(1));
+      Object.assign(plat, { moins, plus, sortie: $('output', boite) });
+      li.appendChild(boite);
+      return plat;
+    });
+    const ligne = (gauche, droite, classe) => {
+      const p = document.createElement('p');
+      p.className = classe ? 'bon-ligne ' + classe : 'bon-ligne';
+      [gauche, droite].forEach(texte => {
+        const s = document.createElement('span');
+        s.textContent = texte;
+        p.appendChild(s);
+      });
+      return p;
+    };
+    const ecrire = touche => {
+      const pris = plats.filter(p => p.qte > 0);
+      const total = pris.reduce((s, p) => s + p.qte * p.prix, 0);
+      plats.forEach(p => {
+        p.sortie.textContent = String(p.qte);
+        p.moins.disabled = p.qte === 0;
+        p.plus.disabled = p.qte === 9;
+      });
+      const lignes = pris.map(p => ligne(`${p.qte} x ${p.nom}`, euros(p.qte * p.prix), p === touche ? 'neuve' : ''));
+      lignesBon.replaceChildren(...(lignes.length ? lignes : [ligne('Ajoutez un plat', '', 'bon-vide')]));
+      totalBon.textContent = euros(total) + ' €';
+      const message = [
+        'Commande d’essai depuis convertweb.fr', '',
+        'Retrait : 20 h 15', 'Prénom : Karim', '',
+        ...pris.map(p => `${p.qte} x ${p.nom} : ${euros(p.qte * p.prix)} €`), '',
+        `Total : ${euros(total)} €`, '',
+        'Je suis restaurateur, et j’aimerais recevoir mes commandes comme ça.',
+      ].join('\n');
+      if (pris.length) {
+        envoi.href = 'https://wa.me/33763676191?text=' + encodeURIComponent(message);
+        envoi.removeAttribute('aria-disabled');
+      } else {
+        envoi.removeAttribute('href');
+        envoi.setAttribute('aria-disabled', 'true');
+      }
+    };
+    ecrire();
   }
 
-  /* Bouton WhatsApp flottant : masqué en haut de page, sur le bloc contact et dans le pied de page (qui ont déjà leur lien WhatsApp) */
+  /* Bouton WhatsApp flottant : masqué partout où un lien WhatsApp est déjà à l'écran (haut de page, commande d'essai, contact, pied de page) */
   const fab = $('.fab');
-  const zones = $$('#top, #contact, .footer');
+  const zones = $$('#top, #essai, #contact, .pied');
   if (fab && zones.length && 'IntersectionObserver' in window) {
     const visibles = new Set();
     const guet = new IntersectionObserver(entrees => {
