@@ -26,11 +26,10 @@
   const menu = $('#menu-mobile');
   if (btnMenu && menu) {
     const icone = $('use', btnMenu);
-    const mot = $('span', btnMenu);
     const ouvrir = oui => {
       menu.hidden = !oui;
       btnMenu.setAttribute('aria-expanded', String(oui));
-      if (mot) mot.textContent = oui ? 'Fermer' : 'Menu';
+      btnMenu.setAttribute('aria-label', oui ? 'Fermer le menu' : 'Ouvrir le menu');
       if (icone) icone.setAttribute('href', oui ? '#i-close' : '#i-menu');
     };
     btnMenu.addEventListener('click', () => ouvrir(menu.hidden));
@@ -104,7 +103,7 @@
       const change = n => { plat.qte = Math.min(9, Math.max(0, plat.qte + n)); ecrire(plat); };
       moins.addEventListener('click', () => change(-1));
       plus.addEventListener('click', () => change(1));
-      Object.assign(plat, { boite, moins, plus, sortie: $('output', boite) });
+      Object.assign(plat, { moins, plus, sortie: $('output', boite) });
       li.appendChild(boite);
       return plat;
     });
@@ -123,10 +122,8 @@
       const total = pris.reduce((s, p) => s + p.qte * p.prix, 0);
       plats.forEach(p => {
         p.sortie.textContent = String(p.qte);
+        p.moins.disabled = p.qte === 0;
         p.plus.disabled = p.qte === 9;
-        /* À zéro, il ne reste que le « + » : une seule chose à faire */
-        if (p.qte === 0 && document.activeElement === p.moins) p.plus.focus();
-        p.boite.classList.toggle('zero', p.qte === 0);
       });
       const lignes = pris.map(p => ligne(`${p.qte} x ${p.nom}`, euros(p.qte * p.prix), p === touche ? 'neuve' : ''));
       lignesBon.replaceChildren(...(lignes.length ? lignes : [ligne('Ajoutez un plat', '', 'bon-vide')]));
@@ -136,7 +133,7 @@
         'Retrait : 20 h 15', 'Prénom : Karim', '',
         ...pris.map(p => `${p.qte} x ${p.nom} : ${euros(p.qte * p.prix)} €`), '',
         `Total : ${euros(total)} €`, '',
-        'J’ai un restaurant, et j’aimerais recevoir mes commandes comme ça.',
+        'Je suis restaurateur, et j’aimerais recevoir mes commandes comme ça.',
       ].join('\n');
       if (pris.length) {
         envoi.href = 'https://wa.me/33763676191?text=' + encodeURIComponent(message);
@@ -149,33 +146,23 @@
     ecrire();
   }
 
-  /* « Appeler » et « WhatsApp », en bas de l'écran : masqués là où les mêmes boutons sont déjà visibles.
-     Sur téléphone, le haut de page n'a pas de lien WhatsApp : la barre y reste. */
-  const bas = $('.bas');
-  const grand = window.matchMedia('(min-width: 1000px)');
+  /* Bouton WhatsApp flottant : masqué partout où un lien WhatsApp est déjà à l'écran (haut de page, commande d'essai, contact, pied de page) */
+  const fab = $('.fab');
   const zones = $$('#top, #essai, #contact, .pied');
-  if (bas && zones.length && 'IntersectionObserver' in window) {
+  if (fab && zones.length && 'IntersectionObserver' in window) {
     const visibles = new Set();
     const guet = new IntersectionObserver(entrees => {
       entrees.forEach(en => { if (en.isIntersecting) visibles.add(en.target); else visibles.delete(en.target); });
-      regler();
+      fab.classList.toggle('cache', visibles.size > 0);
     }, { rootMargin: '-15% 0px -15% 0px' });
-    const regler = () => bas.classList.toggle('cache', Array.from(visibles).some(z => grand.matches || z.id !== 'top'));
-    grand.addEventListener('change', regler);
     zones.forEach(z => guet.observe(z));
   }
 
-  /* Boutons des offres : la formule choisie s'affiche en haut du formulaire et part avec la demande */
+  /* Boutons des offres : préremplit l'offre dans le formulaire */
   const choixOffre = $('#f-offre');
-  const choixVu = $('#f-choix');
-  if (choixOffre && choixVu) {
-    const montrer = () => {
-      choixVu.hidden = !choixOffre.value;
-      choixVu.textContent = choixOffre.value ? 'Votre formule : ' + choixOffre.selectedOptions[0].textContent : '';
-    };
-    $$('[data-offre]').forEach(a => a.addEventListener('click', () => { choixOffre.value = a.dataset.offre; montrer(); }));
-    choixOffre.addEventListener('change', montrer);
-  }
+  $$('[data-offre]').forEach(a => a.addEventListener('click', () => {
+    if (choixOffre) choixOffre.value = a.dataset.offre;
+  }));
 
   /* Formulaire de devis (Formspree) */
   const form = $('#form-devis');
@@ -261,7 +248,6 @@
       Object.keys(champs).forEach(cle => { champs[cle].value = nettoyer[cle](champs[cle].value); });
       const fautes = Object.keys(champs).filter(cle => !verifier(cle));
       if (fautes.length) {
-        if (fautes.includes('email')) $('#f-plus').open = true;
         /* Retour exagéré : les champs à corriger tremblent, le premier reçoit le focus */
         fautes.forEach(cle => animer(champs[cle], [
           { transform: 'none' }, { transform: 'translateX(-7px)' }, { transform: 'translateX(6px)' },
