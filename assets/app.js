@@ -398,7 +398,13 @@
         merci.hidden = false;
         merci.focus();
       } catch (err) {
-        statut.textContent = 'L’envoi n’a pas fonctionné. Réessayez, ou écrivez-nous sur WhatsApp au 07 63 67 61 91.';
+        /* Un lien à toucher plutôt qu'un numéro à recopier : le gérant n'est jamais bloqué */
+        const secours = document.createElement('a');
+        secours.href = 'https://wa.me/33763676191?text=' + encodeURIComponent('Bonjour ConvertWEB, je souhaite un devis pour mon restaurant.');
+        secours.target = '_blank';
+        secours.rel = 'noopener';
+        secours.textContent = 'écrivez-nous sur WhatsApp';
+        statut.replaceChildren('L’envoi n’a pas fonctionné. Réessayez, ou ', secours, '.');
         envoi = false;
         bouton.removeAttribute('aria-disabled');
         bouton.innerHTML = libelle;

@@ -36,7 +36,7 @@
 {"@type":"Question","name":"Comment mes clients paient-ils ?","acceptedAnswer":{"@type":"Answer","text":"Au comptoir, quand ils viennent chercher leur commande, comme d’habitude. Le message WhatsApp le rappelle au client. Il n’y a pas de paiement en ligne, donc pas de frais bancaires en plus."}},
 {"@type":"Question","name":"Je ne suis pas à l’aise avec l’informatique. C’est un problème ?","acceptedAnswer":{"@type":"Answer","text":"Pas du tout. Vous n’avez rien à installer ni à gérer. Pour un changement, vous nous envoyez un message, et on s’occupe du reste."}},
 {"@type":"Question","name":"Est-ce que je peux garder Uber Eats ou Deliveroo ?","acceptedAnswer":{"@type":"Answer","text":"Oui, vous n’avez rien à arrêter. Votre site sert surtout à vos habitués, qui commandent chez vous sans commission. Les commandes du site sont à emporter : pour la livraison, gardez les applis si vous voulez."}},
-{"@type":"Question","name":"Combien de temps faut-il pour créer mon site ?","acceptedAnswer":{"@type":"Answer","text":"5 à 10 jours ouvrés après avoir reçu votre carte, vos photos et votre logo, pour Essentiel et Restaurant Pro. Pour Premium, comptez 10 à 15 jours, le temps du bilan Google."}},
+{"@type":"Question","name":"Combien de temps faut-il pour créer mon site ?","acceptedAnswer":{"@type":"Answer","text":"Comptez 5 à 10 jours ouvrés une fois votre carte, vos photos et votre logo reçus, pour Essentiel et Restaurant Pro. Pour Premium, c’est 10 à 15 jours, le temps du bilan Google."}},
 {"@type":"Question","name":"Puis-je modifier mon site après la mise en ligne ?","acceptedAnswer":{"@type":"Answer","text":"Oui, c’est compris dans l’abonnement : carte, prix, photos et horaires. Envoyez un message sur WhatsApp ou un e-mail, c’est fait sous 24 h ouvrées."}},
 {"@type":"Question","name":"Faut-il WhatsApp Business ou une imprimante ?","acceptedAnswer":{"@type":"Answer","text":"Non. Il faut seulement que le numéro du restaurant ait WhatsApp, classique ou Business. La commande arrive comme un message, et se lit directement sur le téléphone."}},
 {"@type":"Question","name":"Et si un client ne vient pas chercher sa commande ?","acceptedAnswer":{"@type":"Answer","text":"Vous avez son prénom et son numéro dans le message. Comme vous confirmez chaque commande en lui répondant sur WhatsApp, vous pouvez l’appeler avant de lancer la cuisson si vous avez un doute."}},
@@ -282,6 +282,7 @@ mark.surligne{color:var(--encre);background:none}
 .form-legal{margin-top:14px;color:var(--encre-3);font-size:.84rem;line-height:1.5}
 .form-statut{margin-top:12px;color:#C4001A;font-weight:600;font-size:.95rem}
 .form-statut:empty{display:none}
+.form-statut a{color:inherit;text-decoration:underline}
 .form-ok{text-align:center;padding:28px 6px 12px}
 .form-ok:focus{outline:none}
 .ok-ic{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;margin:0 auto 18px;background:#E3F5E8;color:var(--ok)}
@@ -356,7 +357,7 @@ mark.surligne{color:var(--encre);background:none}
   <div class="container nav">
     <a class="brand" href="#top" aria-label="ConvertWEB, retour en haut de la page"><svg aria-hidden="true"><use href="#logo"/></svg>ConvertWEB</a>
     <nav class="nav-links" aria-label="Sections du site"><ul>
-      <li><a href="#carte">Ce que fait votre site</a></li>
+      <li><a href="#carte">Ce qui est compris</a></li>
       <li><a href="#methode">Comment ça se passe</a></li>
       <li><a href="#tarifs">Prix</a></li>
       <li><a href="#faq">Questions</a></li>
@@ -365,7 +366,7 @@ mark.surligne{color:var(--encre);background:none}
     <a class="btn btn-primary btn-sm nav-cta" href="#contact"><span class="cta-long">Devis gratuit</span><span class="cta-court">Devis</span></a>
     <button class="menu-btn" id="btn-menu" type="button" aria-expanded="false" aria-controls="menu-mobile" aria-label="Ouvrir le menu"><svg class="ic" aria-hidden="true"><use href="#i-menu"/></svg></button>
     <nav class="mobile-menu" id="menu-mobile" aria-label="Menu" hidden>
-      <a href="#carte">Ce que fait votre site</a>
+      <a href="#carte">Ce qui est compris</a>
       <a href="#methode">Comment ça se passe</a>
       <a href="#tarifs">Prix</a>
       <a href="#faq">Questions</a>
@@ -384,7 +385,7 @@ mark.surligne{color:var(--encre);background:none}
       <div class="hero-ctas">
         <a class="btn btn-primary" href="#contact">Demander mon devis gratuit</a>
       </div>
-      <p class="hero-vue">Dès 195&nbsp;€, puis 19&nbsp;€ par mois. <span class="bloc">Rien à payer avant d’avoir vu votre site.</span></p>
+      <p class="hero-vue">Avec les commandes WhatsApp&nbsp;: <span class="nw">295&nbsp;€,</span> puis 35&nbsp;€ par mois. <span class="bloc">Rien à payer avant d’avoir vu votre site.</span></p>
       <p class="hero-alt">Vous préférez écrire&nbsp;? <a href="https://wa.me/33763676191?text=Bonjour%20ConvertWEB%2C%20je%20souhaite%20un%20devis%20pour%20mon%20restaurant." target="_blank" rel="noopener"><svg class="ic ic-fill ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Écrivez-nous sur WhatsApp</a></p>
     </div>
 
@@ -436,8 +437,8 @@ mark.surligne{color:var(--encre);background:none}
 <section class="section noir" id="carte" aria-labelledby="carte-titre">
   <div class="container">
     <div class="sec-head">
-      <h2 id="carte-titre">Ce que fait votre site</h2>
-      <p class="script">Tout est compris avec Restaurant Pro.</p>
+      <h2 id="carte-titre">Ce qui est compris</h2>
+      <p class="script">Avec Restaurant&nbsp;Pro, vous avez tout.</p>
     </div>
     <ul class="menu-carte">
       <li><div class="plat"><h3>Votre carte en ligne</h3><span class="compris">Toutes les formules</span></div><p>Vos plats avec photos, prix et options&nbsp;: sauces, suppléments, menus.</p></li>
@@ -500,7 +501,7 @@ mark.surligne{color:var(--encre);background:none}
         <p class="price-month script">puis 19&nbsp;€ par mois</p>
         <ul>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Sur téléphone et ordinateur</li>
-          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Votre carte avec photos et prix</li>
+          <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Votre carte avec photos et&nbsp;prix</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Préparé pour Google</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>On le garde en ligne et protégé</li>
           <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Vos changements sous 24&nbsp;h ouvrées</li>
@@ -557,7 +558,7 @@ mark.surligne{color:var(--encre);background:none}
       <details><summary>Comment mes clients paient-ils&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p><strong>Au comptoir, quand ils viennent chercher leur commande</strong>, comme d’habitude. Le message WhatsApp le rappelle au client. Il n’y a pas de paiement en ligne, donc pas de frais bancaires en plus.</p></details>
       <details><summary>Je ne suis pas à l’aise avec l’informatique. C’est un problème&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Pas du tout. <strong>Vous n’avez rien à installer ni à gérer.</strong> Pour un changement, vous nous envoyez un message, et on s’occupe du reste.</p></details>
       <details><summary>Est-ce que je peux garder Uber Eats ou Deliveroo&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui, <strong>vous n’avez rien à arrêter.</strong> Votre site sert surtout à vos habitués, qui commandent chez vous sans commission. Les commandes du site sont à emporter&nbsp;: pour la livraison, gardez les applis si vous voulez.</p></details>
-      <details><summary>Combien de temps faut-il pour créer mon site&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>5 à 10&nbsp;jours ouvrés après avoir reçu votre carte, vos photos et votre logo, pour Essentiel et Restaurant Pro. Pour Premium, comptez 10 à 15&nbsp;jours, le temps du bilan Google.</p></details>
+      <details><summary>Combien de temps faut-il pour créer mon site&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Comptez 5 à 10&nbsp;jours ouvrés une fois votre carte, vos photos et votre logo reçus, pour Essentiel et Restaurant Pro. Pour Premium, c’est 10 à 15&nbsp;jours, le temps du bilan Google.</p></details>
       <details><summary>Puis-je modifier mon site après la mise en ligne&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Oui, c’est compris dans l’abonnement&nbsp;: carte, prix, photos et horaires. Envoyez un message sur WhatsApp ou un e-mail, <strong>c’est fait sous 24&nbsp;h ouvrées.</strong></p></details>
       <details><summary>Faut-il WhatsApp Business ou une imprimante&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Non. <strong>Il faut seulement que le numéro du restaurant ait WhatsApp</strong>, classique ou Business. La commande arrive comme un message, et se lit directement sur le téléphone.</p></details>
       <details><summary>Et si un client ne vient pas chercher sa commande&nbsp;?<svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg></summary><p>Vous avez son prénom et son numéro dans le message. Comme vous confirmez chaque commande en lui répondant sur WhatsApp, <strong>vous pouvez l’appeler avant de lancer la cuisson</strong> si vous avez un doute.</p></details>
@@ -588,15 +589,15 @@ mark.surligne{color:var(--encre);background:none}
 
     <div class="form-card">
       <form id="form-devis" action="https://formspree.io/f/xgojdnlo" method="POST" aria-labelledby="form-titre">
-        <h3 id="form-titre">Ou on vous rappelle</h3>
-        <p class="intro">Laissez votre numéro, on vous rappelle sous 24&nbsp;h.</p>
+        <h3 id="form-titre">On peut aussi vous rappeler</h3>
+        <p class="intro">Laissez votre nom et votre numéro, on vous rappelle sous 24&nbsp;h.</p>
         <input type="hidden" name="_subject" value="Nouvelle demande de devis ConvertWEB">
         <div class="hp" aria-hidden="true"><label>Ne pas remplir<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
         <div class="fields">
-          <div class="field"><label for="f-nom">Votre nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" required aria-describedby="e-nom"><span class="err" id="e-nom"></span></div>
-          <div class="field"><label for="f-resto">Nom du restaurant</label><input id="f-resto" name="restaurant" type="text" autocomplete="organization" required aria-describedby="e-resto"><span class="err" id="e-resto"></span></div>
-          <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" required aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
-          <div class="field"><label for="f-email">E-mail <span class="opt">(facultatif)</span></label><input id="f-email" name="email" type="email" autocomplete="email" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
+          <div class="field"><label for="f-nom">Votre nom</label><input id="f-nom" name="nom" type="text" autocomplete="name" maxlength="80" required aria-describedby="e-nom"><span class="err" id="e-nom"></span></div>
+          <div class="field"><label for="f-resto">Nom du restaurant</label><input id="f-resto" name="restaurant" type="text" autocomplete="organization" maxlength="120" required aria-describedby="e-resto"><span class="err" id="e-resto"></span></div>
+          <div class="field"><label for="f-tel">Téléphone</label><input id="f-tel" name="telephone" type="tel" autocomplete="tel" inputmode="tel" maxlength="30" required aria-describedby="e-tel"><span class="err" id="e-tel"></span></div>
+          <div class="field"><label for="f-email">E-mail <span class="opt">(facultatif)</span></label><input id="f-email" name="email" type="email" autocomplete="email" maxlength="254" aria-describedby="e-email"><span class="err" id="e-email"></span></div>
           <div class="field f-full"><label for="f-offre">Offre qui vous intéresse <span class="opt">(facultatif)</span></label>
             <select id="f-offre" name="offre">
               <option value="">Je ne sais pas encore</option>
@@ -605,7 +606,7 @@ mark.surligne{color:var(--encre);background:none}
               <option value="premium">Premium · 495 € + 49 €/mois</option>
             </select>
           </div>
-          <div class="field f-full"><label for="f-message">Votre message <span class="opt">(facultatif)</span></label><textarea id="f-message" name="message" placeholder="Type de cuisine, ce que vous aimeriez sur votre site…"></textarea></div>
+          <div class="field f-full"><label for="f-message">Votre message <span class="opt">(facultatif)</span></label><textarea id="f-message" name="message" maxlength="2000" placeholder="Type de cuisine, ce que vous aimeriez sur votre site…"></textarea></div>
         </div>
         <button class="btn btn-primary" type="submit" id="f-envoyer">Me faire rappeler</button>
         <p class="form-statut" id="f-statut" role="alert"></p>
@@ -632,7 +633,7 @@ mark.surligne{color:var(--encre);background:none}
       <div>
         <h2>Le site</h2>
         <ul>
-          <li><a href="#carte">Ce que fait votre site</a></li>
+          <li><a href="#carte">Ce qui est compris</a></li>
           <li><a href="#methode">Comment ça se passe</a></li>
           <li><a href="#tarifs">Prix</a></li>
           <li><a href="#faq">Questions</a></li>
