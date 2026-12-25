@@ -270,10 +270,20 @@
     });
   });
 
-  /* Boutons des offres : préremplit l'offre dans le formulaire */
+  /* Boutons des offres : l'offre choisie suit le gérant, dans le formulaire et dans le message WhatsApp du bloc contact */
   const choixOffre = $('#f-offre');
+  const nomsOffres = { essentiel: 'Essentiel', pro: 'Restaurant Pro', premium: 'Premium' };
+  const waContact = $('#contact .d-wa');
+  const waBase = waContact ? waContact.getAttribute('href') : '';
+  const rappelOffre = $('#offre-choisie');
   $$('[data-offre]').forEach(a => a.addEventListener('click', () => {
     if (choixOffre) choixOffre.value = a.dataset.offre;
+    const nom = nomsOffres[a.dataset.offre];
+    if (rappelOffre && nom) { rappelOffre.textContent = 'Vous avez choisi ' + nom + '.'; rappelOffre.hidden = false; }
+    if (waContact && nom) {
+      const texte = 'Bonjour ConvertWEB, je souhaite un devis pour mon restaurant, avec l’offre ' + nom + '.';
+      waContact.setAttribute('href', waBase.split('?')[0] + '?text=' + encodeURIComponent(texte));
+    }
   }));
 
   /* Formulaire de devis (Formspree) */
