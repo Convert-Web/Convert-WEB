@@ -270,10 +270,20 @@
     });
   });
 
-  /* Boutons des offres : préremplit l'offre dans le formulaire */
+  /* Boutons des offres : l'offre choisie suit le gérant, dans le formulaire et dans le message WhatsApp du bloc contact */
   const choixOffre = $('#f-offre');
+  const nomsOffres = { essentiel: 'Essentiel', pro: 'Restaurant Pro', premium: 'Premium' };
+  const waContact = $('#contact .d-wa');
+  const waBase = waContact ? waContact.getAttribute('href') : '';
+  const rappelOffre = $('#offre-choisie');
   $$('[data-offre]').forEach(a => a.addEventListener('click', () => {
     if (choixOffre) choixOffre.value = a.dataset.offre;
+    const nom = nomsOffres[a.dataset.offre];
+    if (rappelOffre && nom) { rappelOffre.textContent = 'Vous avez choisi ' + nom + '.'; rappelOffre.hidden = false; }
+    if (waContact && nom) {
+      const texte = 'Bonjour ConvertWEB, je souhaite un devis pour mon restaurant, avec l’offre ' + nom + '.';
+      waContact.setAttribute('href', waBase.split('?')[0] + '?text=' + encodeURIComponent(texte));
+    }
   }));
 
   /* Formulaire de devis (Formspree) */
@@ -388,7 +398,13 @@
         merci.hidden = false;
         merci.focus();
       } catch (err) {
-        statut.textContent = 'L’envoi n’a pas fonctionné. Réessayez, ou écrivez-nous sur WhatsApp au 07 63 67 61 91.';
+        /* Un lien à toucher plutôt qu'un numéro à recopier : le gérant n'est jamais bloqué */
+        const secours = document.createElement('a');
+        secours.href = 'https://wa.me/33763676191?text=' + encodeURIComponent('Bonjour ConvertWEB, je souhaite un devis pour mon restaurant.');
+        secours.target = '_blank';
+        secours.rel = 'noopener';
+        secours.textContent = 'écrivez-nous sur WhatsApp';
+        statut.replaceChildren('L’envoi n’a pas fonctionné. Réessayez, ou ', secours, '.');
         envoi = false;
         bouton.removeAttribute('aria-disabled');
         bouton.innerHTML = libelle;
